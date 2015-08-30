@@ -144,7 +144,7 @@ Now, to avoid updating everything with testing versions (which would probably re
 
     nano /etc/apt/preferences
 
-And add this text:
+And add this text in the file before saving and quitting Nano:
 
     Package: *
     Pin: release a=testing
@@ -155,7 +155,7 @@ Now run an update so that the testing repos will be included in those scanned by
     apt-get update
     apt-get -t testing install hostapd
 
-###Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
+Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
     nano /etc/hostapd/hostapd.conf
 
@@ -182,8 +182,8 @@ Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Ed
 
 Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
 
+###Help needed
 Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing useless; the Aggregate server won't work... Oh, wait, I can make the aggregate server work with its own static ip and refer to it from the nginx server... hmm...  
-#Help needed
 
 # Now set up ODK Aggregate itself
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
