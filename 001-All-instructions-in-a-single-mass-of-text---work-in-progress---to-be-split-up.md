@@ -79,22 +79,24 @@ Now reboot the Edison with this command, after which it should wake up and find 
 
     reboot
 
----
-
-### optional at this stage: figure out your IP address and connect via ssh
-Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in using Screen as before.  The Edison should, if all has gone well up to now, have a connection to the internet.  Now you want to find out your IP address using the program ifconfig: 
+Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in using Screen as before.  The Edison should, if all has gone well up to now, have a connection to the internet.  Check this, and incidentally find out your IP address on your local network, using the program ifconfig: 
 
     ifconfig 
 
-and you'll see a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  
+This will spit out a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  
 
-If you prefer getting the USB cables out of the setup, you can connect via ssh.  If not, you can continue with USB cables using Screen.  To use ssh, connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
+---
+
+### optional at this stage: connect via ssh
+
+If you prefer getting the USB cables out of the setup, you can log into the Edison via SecureShell (ssh).  If you don't want to do this (there's no urgent need to do so just yet, though later it will be quite useful to be able to do it), you can continue with USB cables using Screen.  To use ssh, connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
 
     ssh root@x.x.x.x
 
-By default on the newly flashed Edison the password for user "root" is "edison".  Whether you're logging in using Screen or ssh, this is the same.
+By default on the newly flashed Edison the password for user "root" is "edison".  Whether you're logging in using Screen or ssh, the username and password are the same.
 
 ---
+
 ##Now let's install some basic infrastructure
 Assuming you've logged in again (as user "root" with password "edison", either via ssh or Screen), you're now on a command line with a basic, running Ubilinux distro connected to the internet.  Good to go.  
 
