@@ -76,11 +76,10 @@ Now you have to get into the tomcat-users configuration file to set passwords. U
 **nano /etc/tomcat6/tomcat-users.xml**
 
 From inside the editor, add the following just before the end of the file (so just before the </tomcat-users> at the end:
-**
-  <role rolename="manager"/>
-  <role rolename="admin"/>
-  <user username="admin" password="admin" roles="admin,manager"/>
-**
+**<role rolename="manager"/>**
+**<role rolename="admin"/>**
+**<user username="admin" password="admin" roles="admin,manager"/>**
+
 or if using Tomcat 7 add the following:
 **
   <role rolename="manager-gui"/>
