@@ -210,12 +210,12 @@ Save and quit Nano, and back on the command line install Postgres like this:
     apt-get upgrade
     apt-get install postgresql-9.4 postgresql-client
 
-Now set the root password for Postgres with this set of commands that basically make you into the user "postgres" (who is allowed to muck with the database) and runs the Postgres program itself, which appears as its own command line:
+Now set the root password for Postgres with this set of commands that basically make you into the user "postgres" (who is allowed to muck with the database).  Please note that there is a space before and after the hyphen on the su command.  Then run the Postgres program itself, which appears as its own command line:
 
     su - postgres
     psql
 
-Add a password with this command, yes, including the slash!  It'll ask you to provide a password twice.  I've used "all4one", you can use whatever you want (but do try to remember it).  
+Now, within the Postgres command line, add a password with this command. Yes, the command includes the backslash!  It'll ask you to provide a password twice.  I've used "all4one".  You can use whatever you want (but do try to remember it).  
 
     \password postgres
     all4one 
