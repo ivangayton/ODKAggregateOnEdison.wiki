@@ -315,6 +315,7 @@ If it refuses to unpack, but has enough room, try uploading the .war file from t
     service tomcat6 restart
 
 Go to the webapp at x.x.x.x:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones just need to be pointed to x.x.x.x:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+
 # Now set up Nginx webserver for a welcome page
 
     apt-get update
