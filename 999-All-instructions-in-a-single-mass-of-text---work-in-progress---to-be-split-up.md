@@ -134,13 +134,13 @@ You'll need to install dnsmasq and hostapd.  These are programs that will allow 
 
     apt-get install dnsmasq
 
-Unfortunately the version of hostapd natively installed in Ubilinux doesn't work with the hardware.  You need to upgrade to the testing version of hostapd.  Instructions about this are here: https://communities.intel.com/thread/60081.  Heres's the summary:
+Unfortunately the version of hostapd natively installed in Ubilinux doesn't work with the hardware.  You need to upgrade to the testing version of hostapd.  Instructions about this are here: https://communities.intel.com/thread/61455 (see the bit labeled "Correct Answer).  Heres's the upshot:
 
-Set up Ubilinux to update with the repository for the "testing" versions of various tools:
+Set up Ubilinux to update with the repository for the "testing" versions of various tools with this command that adds a repository of bleeding-edge packages to the sources list:
 
     echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
 
-Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system) add these lines to /etc/apt/preferences (create the file if it doesn't exist).
+Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system) open /etc/apt/preferences (this command will create the file if it doesn't exist),
 
     nano /etc/apt/preferences
 
@@ -150,12 +150,12 @@ And add this text:
     Pin: release a=testing
     Pin-Priority: 900*
 
-Now update packages so that the new hostapd will be in the visibe repos, and install it.
+Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install, and install the new hostapd.
 
     apt-get update
     apt-get -t testing install hostapd
 
-Now you can configure the various files that need it: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
+###Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
     nano /etc/hostapd/hostapd.conf
 
@@ -170,20 +170,20 @@ Scroll down for a while until you find the line starting with DAEMON_CONF, remov
     DAEMON_CONF="/etc/hostapd/hostapd.conf"
 
 Then edit /etc/network/interfaces, and uncomment the lines relevant to hostapd and add the line post-up service hostapd restart.  For some reason this seems to avoid you having to manually restart the hostapd service.  So the last block of /etc/network/interfaces looks like this:
-**
-# And the following 4 lines are for when using hostapd...
-auto wlan0
-iface wlan0 inet static
-    post-up service hostapd restart
-    address 192.168.42.1
-    netmask 255.255.255.0
-**
+
+    # And the following 4 lines are for when using hostapd...
+    auto wlan0
+    iface wlan0 inet static
+        post-up service hostapd restart
+        address 192.168.42.1
+        netmask 255.255.255.0
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
 Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
 
-Basically I can't get this.  Makes the whole thing useless; the fucking Aggregate server won't work... Oh, wait, I can make the aggregate server work with its own static ip and refer to it from the nginx server... hmm...  #Help
+Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing useless; the Aggregate server won't work... Oh, wait, I can make the aggregate server work with its own static ip and refer to it from the nginx server... hmm...  
+#Help needed
 
 # Now set up ODK Aggregate itself
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
@@ -193,48 +193,42 @@ https://opendatakit.org/downloads/download-info/odk-aggregate-v1-0-4-linux-x64-i
 You'll have to run that on a non-headless machine.  So you can't run the installer on the Edison, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
 
 If you've downloaded the install to a UNIX machine, you may need to make it executable:
-**
-chmod +x /path/to/installer
-**
+
+    chmod +x /path/to/installer
 
 Double-click it to run it.  Make sure you give it the right IP address or hostname (remember I made you do that last step?).  I used all default settings, and username "odk_user" and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance and Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
-Copy the configuration script onto the Edison using scp (or whatever you prefer).
-**
-scp /path/to/ODK\ Aggregate/create_db_and_user.sql edison@192.168.0.8:/home/edison
-**
+Copy the Postgres configuration script onto the Edison using scp (or whatever you prefer).
 
-run postgres 
-**
-su - postgres
-psql
-postgres command line appears
-\cd /home/edison
-\i create_db_and_user.sql
-**
-a bunch of echo commands in caps appear, then you're dumped into a postgres command line with the database name as the prompt
-**
-\q 
-exit 
-**
+    scp /path/to/create_db_and_user.sql edison@192.168.0.8:/home/edison
 
-move the Tomcat webapps folder onto the Home partition and symlink it, otherwise Tomcat won't have enough room to unzip the war file
-**
-mv /var/lib/tomcat6/webapps /home/edison
-ln -s /home/edison/webapps/ /var/lib/tomcat6/webapps
-**
+Run that script in postgres: 
+
+    su - postgres
+    psql
+    \cd /home/edison
+    \i create_db_and_user.sql
+
+a bunch of echo commands in caps appear, then you're dumped into a postgres command line with the database name as the prompt (odk_prod if you didn't modify anything).  Finished with that, get out of Postgres:
+
+    \q 
+    exit 
+
+Move the Tomcat webapps folder onto the Home partition and symlink it, otherwise Tomcat won't have enough room to unzip the war file.
+
+    mv /var/lib/tomcat6/webapps /home/edison
+    ln -s /home/edison/webapps/ /var/lib/tomcat6/webapps
 
 Speaking of that, a friend showed me how to delete all the .deb files that had already been installed and were taking up space; I should try to remember how to do that
 
 Then copy the .war file over to the Edison, directly into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
-**
-scp /path/to/file/ODKAggregate.war root@x.x.x.x:/var/lib/tomcat6/webapps/
-**
+
+    scp /path/to/file/ODKAggregate.war root@x.x.x.x:/var/lib/tomcat6/webapps/
 
 Restart Tomcat to load the .war file and get the server running
 If it refuses to unpack, but has enough room, try uploading the .war file from the admin webapp
-**
-service tomcat6 restart
-**
+
+    service tomcat6 restart
+
 Go to the webapp at x.x.x.x:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones just need to be pointed to x.x.x.x:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
 
