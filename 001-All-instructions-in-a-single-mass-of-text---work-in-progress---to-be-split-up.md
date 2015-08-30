@@ -112,7 +112,9 @@ if there are problems with packages, run
 
     apt-get install openjdk-7-jdk
 
-It will probably ask you to confirm you want to do this, type "Y" and enter and it will proceed.  This takes a while.  Once again I suggest fresh air, kisses, or nachos.  Come back after a while and check if it worked by typing:
+It will probably ask you to confirm you want to do this, type "Y" and enter and it will proceed.  
+
+This takes a while (depending on the speed of your internet connection).  Once again I suggest passing the time by getting some fresh air, kisses, or nachos.  Come back after 10 or 15 minutes, and if it's finished scrolling gibberish up the screen and is back in a command line, check if it worked by typing:
 
     java -version
 
