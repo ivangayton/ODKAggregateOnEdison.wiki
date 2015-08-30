@@ -75,7 +75,7 @@ Now change the hostname of your Edison, which is "ubilinux" by default, to whate
 
     nano /etc/hostname
 
-Now reboot the Edison with this command:
+Now reboot the Edison with this command, after which it should wake up and find itself connected to the Internet:
 
     reboot
 
