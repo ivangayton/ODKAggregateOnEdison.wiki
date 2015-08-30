@@ -279,7 +279,7 @@ Now you can configure the various files that need to be fiddled to run an AP: /e
 
     nano /etc/hostapd/hostapd.conf
 
-add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v (takes you to the end of the file).  When you're done the very end of the file should look like:
+add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file, about 1600 lines long); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v, which takes you to the end of the file.  When you're done editing the end of the file should look like:
 
     ssid=EdisonAggregate
     password=lebowski
@@ -292,14 +292,35 @@ Scroll down for a while until you find the line starting with DAEMON_CONF, remov
 
     DAEMON_CONF="/etc/hostapd/hostapd.conf"
 
-Then edit /etc/network/interfaces, and uncomment the lines relevant to hostapd and add the line post-up service hostapd restart.  For some reason this seems to avoid you having to manually restart the hostapd service.  So the last block of /etc/network/interfaces looks like this:
+Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up), and uncomment the lines relevant to hostapd and add the line post-up service hostapd restart.  For some reason this seems to avoid you having to manually restart the hostapd service.  So the /etc/network/interfaces should look like this:
 
-    # And the following 4 lines are for when using hostapd...
+    # interfaces(5) file used by ifup(8) and ifdown(8)
+    auto lo
+    iface lo inet loopback
+    
+    #auto usb0
+    iface usb0 inet static
+        address 192.168.2.15
+        netmask 255.255.255.0
+    
+    #auto wlan0
+    #iface wlan0 inet dhcp
+        # For WPA
+    #    wpa-ssid BeaucoupFish
+    #    wpa-psk CQWRSBPU
+        # For WEP
+        #wireless-essid Emutex
+        #wireless-mode Managed
+        #wireless-key s:password
+     And the following 4 lines are for when using hostapd... 
     auto wlan0
     iface wlan0 inet static
         post-up service hostapd restart
         address 192.168.42.1
-        netmask 255.255.255.0
+        netmask 255.255.255.0   
+
+
+
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
