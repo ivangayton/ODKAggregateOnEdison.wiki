@@ -273,7 +273,9 @@ Now run an update so that the testing repos will be included in those scanned by
     apt-get update
     apt-get -t testing install hostapd
 
-At some point it will ask permission to update packages without asking permission, use the arrow keys to toggle to "yes" and let it carry on.  It will then ask if you want to install the package maintainer's version of the configuration file or keep your own; enter "Y" to accept the package maintainer's version.
+At some point it will ask permission to update packages without asking permission, use the arrow keys to toggle to "yes" and let it carry on.  
+
+It will then ask if you want to install the package maintainer's version of the configuration file or keep your own; enter "N" to refuse the package maintainer's version.  You need to retain the original Ubilinux version of the configuration script /etc/init.d/hostapd, which is customized for the Edison.
 
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
@@ -312,7 +314,7 @@ Then edit /etc/network/interfaces (remember this one? It's where you set up the 
         #wireless-essid Emutex
         #wireless-mode Managed
         #wireless-key s:password
-     And the following 4 lines are for when using hostapd... 
+    # And the following 4 lines are for when using hostapd... 
     auto wlan0
     iface wlan0 inet static
         post-up service hostapd restart
