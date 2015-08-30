@@ -80,6 +80,7 @@ From inside the editor, add the following just before the end of the file (so ju
     <role rolename="manager"/>
     <role rolename="admin"/>
     <user username="admin" password="admin" roles="admin,manager"/>
+
 or if using Tomcat 7 add the following:
 
     <role rolename="manager-gui"/>
@@ -112,33 +113,21 @@ Save and quit Nano, and back on the command line install Postgres like this:
     apt-get upgrade
     apt-get install postgresql-9.4 postgresql-client
 
-Now set the root password for Postgres like this
+Now set the root password for Postgres with this set of commands that basically make you into the user "postgres" (who is allowed to muck with the database) and runs the Postgres program itself, which appears as its own command line:
 
     su - postgres
-
-which basically makes you into the user "postgres" and allows you to muck with the database
-
     psql
 
-which runs the database command line
+Add a password with this command, yes, including the slash!  It'll ask you to provide a password twice.  I've used "all4one", you can use whatever you want (but do try to remember it).  
 
     \password postgres
-
-Yes, including the backslash!
-
+    all4one 
     all4one 
 
-or whatever, and now repeat the same thing again to confirm the password:
-
-   all4one 
+Now  get out of postgres command line and stop being the "postgres" user and get back to being root user
 
     \q
-
-to get out of postgres command line, and then
-
     exit
-
-to stop being the "postgres" user and get back to being root user
 
 # Now to turn the Edison into an access point
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
