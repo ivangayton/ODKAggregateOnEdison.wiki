@@ -67,9 +67,9 @@ This will open a file full of cryptic lines, some of which have hashmarks # in f
     #    address 192.168.42.1
     #    netmask 255.255.255.0
 
-Note the ssid virusnet and password lebowski; these are for my own home network (though I don't actually use the password lebowski, since anyone who knows me could easily guess it).  Obviously, you should use the appropriate ssid and password for the internet wherever you are.  When you're done, quit Nano (control-o then Enter to save, then control-x to quit).  
+Note the ssid "virusnet" and password "lebowski"; these are for my own home network (though I don't actually use the password lebowski, since anyone who knows me could easily guess it).  Obviously, you should use the appropriate ssid and password for the internet connection wherever you are, since you need the Edison to get on the internet to download stuff for the next steps.  When you're done, quit Nano (control-o then Enter to save, then control-x to quit).  
 
-Now change the hostname of your Edison, which is "ubilinux" by default, to whatever you want to call the Edison.  I'm using "edison-aggregate".
+Now change the hostname of your Edison, which is "ubilinux" by default, to whatever you want to call the Edison.  I'm changing it to "edison-aggregate" but you can call it whatever you wan to.  The /etc/hostname file, where the name is specified, is only one line long and simply contains the name, which is what all other devices on a network will see as the name of the edison.
 
     nano /etc/hostname
 
@@ -77,7 +77,10 @@ Now reboot the Edison with this command:
 
     reboot
 
-Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in again as before.  Now you want to find out your IP address using the program ifconfig: 
+---
+
+### optional at this stage: figure out your IP address and connect via ssh
+Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in using Screen as before.  The Edison should, if all has gone well up to now, have a connection to the internet.  Now you want to find out your IP address using the program ifconfig: 
 
     ifconfig 
 
@@ -87,8 +90,10 @@ If you prefer getting the USB cables out of the setup, you can connect via ssh. 
 
     ssh root@x.x.x.x
 
-By default on the newly flashed Edison the username is root, password edison.
+By default on the newly flashed Edison the password for user "root" is "edison".  Whether you're logging in using Screen or ssh, this is the same.
 
+---
+##Now let's install some basic infrastructure
 Ok, now you're on a command line with a basic, running Ubilinux distro connected to the internet.  Run the updater to update all of the Debian packages
 
     apt-get update
@@ -99,9 +104,7 @@ if there are problems with packages,
 
 (I once needed to do this on a Edison that had been flashed a few times, and was complaining of broken packages).
 
-##Now let's install some basic infrastructure
-
-**Install Java (must be Java 7)**
+Install Java (must be Java 7)
 
     apt-get install openjdk-7-jdk
 
