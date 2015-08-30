@@ -273,11 +273,16 @@ Now run an update so that the testing repos will be included in those scanned by
     apt-get update
     apt-get -t testing install hostapd
 
+At some point it will ask permission to update packages without asking permission, use the arrow keys to toggle to "yes" and let it carry on.  It will then ask if you want to install the package maintainer's version of the configuration file or keep your own; enter "Y" to accept the package maintainer's version.
+
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
     nano /etc/hostapd/hostapd.conf
 
-add an ssid name to the end (ssid=myeddie) and password wpa_passphrase=mypassword (the password must be at least 8 characters)
+add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v (takes you to the end of the file).  When you're done the very end of the file should look like:
+
+    ssid=EdisonAggregate
+    password=lebowski
 
 Now edit the hostapd default configuration:
 
