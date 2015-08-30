@@ -116,8 +116,9 @@ check if it worked by typing
 
 It should say 'java version "1.7.0_75"' or something like it
 
-**Now install Tomcat6** 
-Tomcat 6 is pretty old, but Tomcat 7 apparently requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which I don't want to deal with right now, so I'd advise that you stick with Tomcat6.
+**Now install Tomcat 6** 
+
+Tomcat 6 is pretty old, but Tomcat 7 requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which only appear quite late in the whole process and which I don't want to deal with right now, so I'd advise that you stick with Tomcat 6 for now.
 
     apt-get install tomcat6
 
