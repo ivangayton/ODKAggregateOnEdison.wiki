@@ -24,7 +24,7 @@ Install Screen on the host if you don't already have it; alternately install and
 
 Connect by typing (on the host):
 
-screen /dev/ttyUSB0 115200
+    screen /dev/ttyUSB0 115200
 
 That should get you into a console running as a terminal for the Edison.  The terminal may be blank/empty at first, you might have to hit a random key (return works) to wake up the terminal.  You should, at some point, possibly after a long run of gibberish, get a login prompt. Log in as user root, password edison.
 
@@ -42,12 +42,12 @@ From the tty connection, run ifconfig to get your IP address (it will be the one
 
 By default on the newly flashed Edison the username is root, password edison.
 
-## The remainder of these instructions are to by typed into the Edison's command line.  
+### The remainder of these instructions are to by typed into the Edison's command line.  
 If you don't know how to work on a UNIX command line, you will need to do a LOT of reading, or find someone who can teach you.  I'm afraid it's way beyond the scope of these instructions.
 
 Run the updater to update all of the Debian packages
 
-**apt-get update**
+    apt-get update
 
 if there are problems with packages, run apt-get -f update (this happened once to me on a Edison that had been flashed a few times)
 
@@ -55,25 +55,25 @@ Now to install ODK Aggregate!
 
 Install Java (must be Java 7)
 
-**apt-get install openjdk-7-jdk**
+    apt-get install openjdk-7-jdk
 
 check if it worked by typing 
 
-**java -version**
+    java -version
 
 It should say 'java version "1.7.0_75"' or something like it
 
 Tomcat6 (Tomcat 7 apparently requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which I don't want to deal with right now, so stick with Tomcat6).
 
-**apt-get install tomcat6**
+    apt-get install tomcat6
 
 Check if Tomcat is working by going to the IP address of the Edison, port 8080 (x.x.x.x:8080).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility
 
-**apt-get install tomcat6-admin**
+    apt-get install tomcat6-admin
 
 Now you have to get into the tomcat-users configuration file to set passwords. Use the Nano editing program (already on the Edison by default) to edit the file.  If you haven't used Nano before, have a look at this: http://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/). Simplest case: do your editing using the keyboard and arrow keys, push control-o then Enter to save, and control-x to quit.   
 
-**nano /etc/tomcat6/tomcat-users.xml**
+    nano /etc/tomcat6/tomcat-users.xml
 
 From inside the editor, add the following just before the end of the file (so just before the \</tomcat-users\> at the end:
 
@@ -81,7 +81,6 @@ From inside the editor, add the following just before the end of the file (so ju
     <role rolename="admin"/>
     <user username="admin" password="admin" roles="admin,manager"/>
 or if using Tomcat 7 add the following:
-
     <role rolename="manager-gui"/>
     <role rolename="admin"/>
     <user username="admin" password="admin" roles="admin,manager-gui"/>
