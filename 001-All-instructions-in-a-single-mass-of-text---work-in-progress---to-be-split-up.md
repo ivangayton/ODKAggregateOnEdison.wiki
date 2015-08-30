@@ -106,15 +106,15 @@ if there are problems with packages, run
 
 (I once needed to do this on a Edison that had been flashed a few times, and was complaining of broken packages).
 
-Install Java (must be Java 7)
+**Install Java (must be Java 7)**
 
     apt-get install openjdk-7-jdk
 
-check if it worked by typing 
+It will probably ask you to confirm you want to do this, type "Y" and enter and it will proceed.  This takes a while.  Once again I suggest fresh air, kisses, or nachos.  Come back after a while and check if it worked by typing:
 
     java -version
 
-It should say 'java version "1.7.0_75"' or something like it
+It should say 'java version "1.7.0_75"' or something like it.
 
 **Now install Tomcat 6** 
 
@@ -122,11 +122,15 @@ Tomcat 6 is pretty old, but Tomcat 7 requires extra configuration for ODK Aggreg
 
     apt-get install tomcat6
 
-Check if Tomcat is working by going to the IP address of the Edison, port 8080.  In case you didn't get this earlier, you can find your IP address by running the command
+Again confirm the install with a Y.  This is pretty quick, as long as you're not on a Ugandan dial-up connection.  When it's done, reboot.  
+
+    reboot
+
+Now, just for fun, check if Tomcat is working by going to the IP address of the Edison, port 8080.  In case you didn't get this earlier, you can find your IP address by running the command
 
 ifconfig
 
-on the Edison. You should see a bunch of cryptic stuff, but one line (under the wlan0 section) should include a dotted quad like "inet addr:192.168.0.18" (the numbers will almost certainly be a bit different, particularly the last one). Then open a browser on any computer on the same network and type x.x.x.x:8080 into the address bar, with the x.x.x.x representing the IP address (the :8080 is to connect to the port that the Tomcat engine uses to communicate with the outside world).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility:
+on the Edison. You should see a bunch of cryptic stuff, but one line (under the wlan0 section) should include a dotted quad like "inet addr:192.168.0.35" (the numbers will almost certainly be a bit different, particularly the last one). Then open a browser on any computer on the same network and type x.x.x.x:8080 into the address bar, with the x.x.x.x representing the IP address (the :8080 is to connect to the port that the Tomcat engine uses to communicate with the outside world).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility:
 
     apt-get install tomcat6-admin
 
