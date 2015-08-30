@@ -128,7 +128,7 @@ every now and again; it'll show you the percentages of the various partitions yo
     mv /var /home/edison/
     ln -s /home/edison/var/ /var
 
-Depending on the circumstances, you may later put the /var/ folder back where it belongs, but for the moment we want to avoid hitting the storage ceiling.  
+Depending on the circumstances, you may later put the /var/ folder back where it belongs, but for the moment we want to avoid hitting the storage ceiling.  Speaking of that, a friend once showed me how to delete all the .deb files that had already been installed and were taking up space; I should try to remember how to do that.
 
 **Install Java (must be Java 7)**
 
@@ -230,16 +230,19 @@ Now  get out of postgres command line and stop being the "postgres" user and get
 
     apt-get update
     apt-get install nginx
-    service start nginx
+    service nginx start
 
-If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
+On your host computer, open a web browswer and type in the IP address of the Edison; you should see a page that says "Welcome to nginx!"  That, needless to say, is a good sign.  
 
 Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
 
     mv /usr/share/nginx/www /home/edison
-    ln -s /home/edison/www/ /usr/share/nginx/www
+    ln -s /home/edison/www /usr/share/nginx/www
 
-Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.  
+
+If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
+
+Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
 
 # Now to turn the Edison into an access point
 
@@ -295,8 +298,6 @@ Then edit /etc/network/interfaces, and uncomment the lines relevant to hostapd a
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
-**Now undo all of that again, temporarily, so that we can get back on the Internet!**
-
 ###Help needed: DNS name server
 
 Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
@@ -332,12 +333,10 @@ a bunch of echo commands in caps appear, then you're dumped into a postgres comm
     \q 
     exit 
 
-Move the Tomcat webapps folder onto the Home partition and symlink it, otherwise Tomcat won't have enough room to unzip the war file.
+Move the Tomcat webapps folder onto the Home partition and symlink it, again to save space on the root partition.
 
-    mv /var/lib/tomcat6/webapps /home/edison
-    ln -s /home/edison/webapps/ /var/lib/tomcat6/webapps
-
-Speaking of that, a friend showed me how to delete all the .deb files that had already been installed and were taking up space; I should try to remember how to do that
+    mv /var/lib/tomcat6/webapps /home/edison/
+    ln -s /home/edison/webapps /var/lib/tomcat6/webapps
 
 Then copy the .war file over to the Edison, directly into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
 
