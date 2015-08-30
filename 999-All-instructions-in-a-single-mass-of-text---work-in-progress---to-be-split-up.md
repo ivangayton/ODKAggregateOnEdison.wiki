@@ -183,7 +183,7 @@ Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Ed
 Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
 
 ###Help needed
-Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing useless; the Aggregate server won't work... Oh, wait, I can make the aggregate server work with its own static ip and refer to it from the nginx server... hmm...  
+Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing less fun.  The Aggregate server needs a static IP to work properly since it begins by a redirect to a hard-coded address.  So we'll be setting up the AP with a static IP, which is OK, but now the users have to enter a dotted quad (192.168.42.1) instead of a nice easy phrase ("server" or "edison-aggregate") in their browsers.  Meh.  Oh, well, there'll be a way to get that working, just need to do some research.  
 
 # Now set up ODK Aggregate itself
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
