@@ -101,6 +101,7 @@ Assuming you've logged in again (as user "root" with password "edison", either v
 **Run the updater to update all of the Debian packages**
 
     apt-get update
+    apt-get upgrade
 
 if there are problems with packages, run
 
