@@ -78,14 +78,18 @@ Now you have to get into the tomcat-users configuration file to set passwords. U
 From inside the editor, add the following just before the end of the file (so just before the \</tomcat-users\> at the end:
 
 **\<role rolename="manager"/\>**
+
 **\<role rolename="admin"/\>**
+
 **\<user username="admin" password="admin" roles="admin,manager"/\>**
 
 or if using Tomcat 7 add the following:
-**\<role rolename="manager-gui"/\>
-  <role rolename="admin"/>
-  <user username="admin" password="admin" roles="admin,manager-gui"/>
-**
+
+**\<role rolename="manager-gui"/\>**
+
+**\<role rolename="admin"/\>**
+
+**\<user username="admin" password="admin" roles="admin,manager-gui"/\>**
 
 By the way, if you're using Tomcat 7 (which I don't recommend at this stage), you'll need to modify the /etc/tomcat7/context.xml file.  Go to the opening tag <Context> and add an attribute inside the opening tag so it reads thus:
 
