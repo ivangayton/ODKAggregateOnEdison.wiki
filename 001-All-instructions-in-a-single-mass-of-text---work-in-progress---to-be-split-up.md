@@ -117,6 +117,18 @@ After updating packages, you should now save space by cleaning out unused packag
     apt-get autoclean
     apt-get autoremove
 
+**Make some room on the root partition**
+The root partition on the Ubilinux setup is very tight.  To check that, run the command:
+
+    df
+
+every now and again; it'll show you the percentages of the various partitions you have left.  You'll end up pushing right up against the limit of the space available.  In what is NOT a very nice workaround (in fact it's quite a nasty hack), I've elected to move the /var/ folder into the home partition.  After doing this, it's critical to create a link back to it so that the operating system can still deal with it; this is accomplished by creating a Symbolic Link or symlink using the ln command.
+
+    mv /var /home/edison/
+    ln -s /home/edison/var/ /var
+
+Depending on the circumstances, you may later put the /var/ folder back where it belongs, but for the moment we want to avoid hitting the storage ceiling.  
+
 **Install Java (must be Java 7)**
 
     apt-get install openjdk-7-jdk
