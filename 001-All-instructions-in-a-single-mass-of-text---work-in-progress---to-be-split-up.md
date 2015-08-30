@@ -41,15 +41,41 @@ The first file to edit is /ect/network/interfaces.
 
     nano /etc/network/interfaces
 
-This will open a file full of cryptic lines, some of which have hashmarks # in front of them.  The hashmarks are a convention for creating "comments"; they are not part of the functioning code in the file.  Some of the "comments" are actually working code that we don't want to run right now; this is called "commenting out" code.  Removing the hashmark beginning a line "uncomments" it, and it will be executed. This file actually contains many different possible network configurations, some of which are commented out and others active.  You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point.
+This will open a file full of cryptic lines, some of which have hashmarks # in front of them.  The hashmarks are a convention for creating "comments"; they are not part of the functioning code in the file.  Some of the "comments" are actually working code that we don't want to run right now; this is called "commenting out" code.  Removing the hashmark beginning a line "uncomments" it, and it will be executed. This file actually contains many different possible network configurations, some of which are commented out and others active.  You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point.  When you're done, the interfaces file should look like this:
+
+    # interfaces(5) file used by ifup(8) and ifdown(8)
+    auto lo
+    iface lo inet loopback
+    
+    #auto usb0
+    iface usb0 inet static
+        address 192.168.2.15
+        netmask 255.255.255.0
+    
+    auto wlan0
+    iface wlan0 inet dhcp
+        # For WPA
+        wpa-ssid virusnet
+        wpa-psk lebowski  
+        # For WEP
+        #wireless-essid Emutex
+        #wireless-mode Managed
+        #wireless-key s:password
+    # And the following 4 lines are for when using hostapd...
+    #auto wlan0
+    #iface wlan0 inet static
+    #    address 192.168.42.1
+    #    netmask 255.255.255.0
+
+Note the ssid virusnet and password lebowski; these are for my own home network (though I don't actually use the password lebowski, since anyone who knows me could easily guess it).  Obviously, you should use the appropriate ssid and password for the internet wherever you are.  When you're done, quit Nano (control-o then Enter to save, then control-x to quit).  
+
+Now change the hostname of your Edison, which is "ubilinux" by default, to whatever you want to call the Edison.  I'm using "edison-aggregate".
 
     nano /etc/hostname
 
-Change the hostname by editing /etc/hostname (change the 'ubilinux' to whatever you want to call the Edison ('edison-aggregate' in my example).
+Now reboot the Edison with this command:
 
-Quit Nano (contol-o then Enter to save, then control-x to quit).  Now reboot the Edison with this command:
-
-    reboot -h
+    reboot
 
 Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in again as before.  Now you want to find out your IP address using the program ifconfig: 
 
