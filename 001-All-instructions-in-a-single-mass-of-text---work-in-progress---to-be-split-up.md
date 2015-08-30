@@ -108,6 +108,12 @@ if there are problems with packages, run
 
 (I once needed to do this on a Edison that had been flashed a few times, and was complaining of broken packages).
 
+After updating packages, you should now save space by cleaning out unused packages:
+
+    apt-get clean
+    apt-get autoclean
+    apt-get autoremove
+
 **Install Java (must be Java 7)**
 
     apt-get install openjdk-7-jdk
@@ -120,7 +126,7 @@ This takes a while (depending on the speed of your internet connection).  Once a
 
 It should say 'java version "1.7.0_75"' or something like it.
 
-You should now save space by cleaning out unused packages:
+Again clean to save space:
 
     apt-get clean
     apt-get autoclean
