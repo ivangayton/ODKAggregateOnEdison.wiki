@@ -98,7 +98,7 @@ By default on the newly flashed Edison the password for user "root" is "edison".
 ##Now let's install some basic infrastructure
 Assuming you've logged in again (as user "root" with password "edison", either via ssh or Screen), you're now on a command line with a basic, running Ubilinux distro connected to the internet.  Good to go.  
 
-Run the updater to update all of the Debian packages
+**Run the updater to update all of the Debian packages**
 
     apt-get update
 
