@@ -118,7 +118,8 @@ After updating packages, you should now save space by cleaning out unused packag
     apt-get autoremove
 
 **Make some room on the root partition**
-The root partition on the Ubilinux setup is very tight.  To check that, run the command:
+
+The root partition on the Ubilinux setup is very tight for space.  To check that, run the command:
 
     df
 
