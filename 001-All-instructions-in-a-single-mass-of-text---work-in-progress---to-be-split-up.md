@@ -213,6 +213,21 @@ Now  get out of postgres command line and stop being the "postgres" user and get
     \q
     exit
 
+# Now set up Nginx webserver for a welcome page
+
+    apt-get update
+    apt-get install nginx
+    service start nginx
+
+If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
+
+Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
+
+    mv /usr/share/nginx/www /home/edison
+    ln -s /home/edison/www/ /usr/share/nginx/www
+
+Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  
+
 # Now to turn the Edison into an access point
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
 
@@ -264,9 +279,12 @@ Then edit /etc/network/interfaces, and uncomment the lines relevant to hostapd a
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
+**Now undo all of that again, temporarily, so that we can get back on the Internet!**
+
+###Help needed: DNS name server
+
 Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
 
-###Help needed
 Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing less fun.  The Aggregate server needs a static IP to work properly since it begins by a redirect to a hard-coded address.  So we'll be setting up the AP with a static IP, which is OK, but now the users have to enter a dotted quad (192.168.42.1) instead of a nice easy phrase ("server" or "edison-aggregate") in their browsers.  Meh.  Oh, well, there'll be a way to get that working, just need to do some research.  
 
 # Now set up ODK Aggregate itself
@@ -315,18 +333,3 @@ If it refuses to unpack, but has enough room, try uploading the .war file from t
     service tomcat6 restart
 
 Go to the webapp at x.x.x.x:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones just need to be pointed to x.x.x.x:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
-
-# Now set up Nginx webserver for a welcome page
-
-    apt-get update
-    apt-get install nginx
-    service start nginx
-
-If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
-
-Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
-
-    mv /usr/share/nginx/www /home/edison
-    ln -s /home/edison/www/ /usr/share/nginx/www
-
-Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  
