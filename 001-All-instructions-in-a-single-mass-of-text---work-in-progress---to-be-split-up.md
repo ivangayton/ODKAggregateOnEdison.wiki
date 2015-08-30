@@ -43,7 +43,7 @@ The first file to edit is /ect/network/interfaces.  Here you will instruct the E
 
 This will open a file full of cryptic lines, some of which have hashmarks # in front of them.  The hashmarks are a convention for creating "comments"; they are not part of the functioning code in the file.  Some of the "comments" are actually working code that we don't want to run right now; this is called "commenting out" code.  Removing the hashmark beginning a line "uncomments" it, and it will be executed. This file actually contains many different possible network configurations, some of which are commented out and others active.  
 
-You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point.  When you're done, the interfaces file should look like this:
+You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point (you are replacing the Ubilinux example defaults of "Emutex" and "passphrase").  When you're done, the interfaces file should look like this:
 
     # interfaces(5) file used by ifup(8) and ifdown(8)
     auto lo
