@@ -12,54 +12,66 @@ https://learn.sparkfun.com/tutorials/loading-debian-ubilinux-on-the-edison
 and
 http://www.emutexlabs.com/ubilinux/29-ubilinux/218-ubilinux-installation-instructions-for-intel-edison
 
-Which basically boils down to unpacking the archive, which generates a folder called toFlash, in which there is a script called flashall.sh.  In your terminal, navigate to the toFlash folder and, before plugging the Edison into the computer, type:
+Which basically boils down to unpacking the archive, which generates a folder called toFlash, in which there is a script called flashall.sh.  Open a terminal (if you don't know how to do that, this tutorial is not for you; you'll need someone familiar with command-line computing to help you), navigate to the toFlash folder and, before plugging the Edison into the computer, type:
 
     sudo ./flashall.sh
 
-When the console says it's waiting for a device, connect the Edison to the computer with 2 USB cables (turns out it's one for power and the other for serial).
+If you forget the "sudo", it will not work.  It might look like it's working, but it won't (unless you're already root on your computer, in which case you either know what you're doing already, or you're so far out to sea that this process failing will be the least of your problems).  
 
-If you're trying to re-flash an Edison that you've already installed, you should wipe it first using the instructions here:
+When the console says it's waiting for a device, connect the Edison to the computer with 2 USB cables, one for power and the other for serial communication.
 
-http://www.intel.com/support/edison/sb/CS-035280.htm#2
+Once you start this process, go away for a while; it takes 10 or 12 minutes and you really don't want to interrupt it.  Go get some fresh air, kiss your significant other, or have some nachos.
 
-Which boils down to connecting the Edison to your computer and deleting everything on the Edison.
-
-Install Screen on the host if you don't already have it; alternately install and learn to use PuTTY, which is probably better (and I think you may have to if you're doing this on Windows), but Screen works just fine for this purpose.
+When the flashing is done, you should have a working basic Ubilinux (basically stripped-down Debian) distribution running on the Edison, which you can manage using a command line through a tty (teletype) interface over USB.  The easiest way to do this is with a program called Screen.  If you don't have that on your computer, you can get it like this:
 
     sudo apt-get install screen
 
-If you forget the "sudo", it will not work.  Once you start this process, go away for a while; it takes 10 or 12 minutes and you really don't want to interrupt it.  When it's done, you'll have a working basic Ubilinux (basically stripped-down Debian) distribution running on the Edison, which you can manage using a command line through a tty (teletype) interface over USB.  To get into the tty session, connect by typing (on the host):
+To get into the tty session, connect by typing (on the host):
 
     screen /dev/ttyUSB0 115200
 
-That should get you into a console running as a terminal for the Edison.  The terminal may be blank/empty at first, you might have to hit a random key (return works) to wake up the terminal.  You should, at some point, possibly after a long run of gibberish, get a login prompt. Log in as user root, password edison.
+That should get you into a console running as a terminal for the Edison.  The terminal may be blank/empty at first, you might have to hit a random key (shift or return) to wake up the terminal.  You should, at some point, possibly after a long run of gibberish, get a login prompt. Log in as user root, using password edison.
+
+### The remainder of these instructions are to by typed into the Edison's command line.  
+If you don't know how to work on a UNIX command line, you will need to do a LOT of reading, or find someone who can teach you.  I'm afraid it's way beyond the scope of these instructions.
+
+Use the Nano editing program (already on the Edison by default) to edit files on the Edison.  If you haven't used Nano before, have a look at this: http://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/). If you don't want to read that here's the upshot: do your editing in Nano using the keyboard and arrow keys, push control-o then Enter to save, and control-x to quit the program and return to the command line.   
 
 Set up the wireless by editing /etc/network/interfaces, commenting out auto usb0 and uncommenting wlan0, and sticking in the ssid and password for the nearest wifi access point.
 
+    sudo nano /etc/hostname
+
 Change the hostname by editing /etc/hostname (change the 'ubilinux' to whatever you want to call the Edison ('edison-aggregate' in my example).
 
-Reboot the Edison with this command:
+Quit Nano (contol-o then Enter to save, then control-x to quit).  Now reboot the Edison with this command:
 
     reboot -h
 
-From the tty connection, run ifconfig to get your IP address (it will be the one in wlan0).  Then you can connect via ssh, or reconnect with the USB cables if for some reason you can't ssh in.  Connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
+Your connection through Screen (the tty connection) should survive the reboot.  If it doesn't just log in again as before.  Now you want to find out your IP address using the program ifconfig: 
+
+    ifconfig 
+
+and you'll see a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  
+
+If you prefer getting the USB cables out of the setup, you can connect via ssh.  If not, you can continue with USB cables using Screen.  To use ssh, connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
 
     ssh root@x.x.x.x
 
 By default on the newly flashed Edison the username is root, password edison.
 
-### The remainder of these instructions are to by typed into the Edison's command line.  
-If you don't know how to work on a UNIX command line, you will need to do a LOT of reading, or find someone who can teach you.  I'm afraid it's way beyond the scope of these instructions.
-
-Run the updater to update all of the Debian packages
+Ok, now you're on a command line with a basic, running Ubilinux distro connected to the internet.  Run the updater to update all of the Debian packages
 
     apt-get update
 
-if there are problems with packages, run apt-get -f update (this happened once to me on a Edison that had been flashed a few times)
+if there are problems with packages, 
 
-Now to install ODK Aggregate!
+    run apt-get -f update
 
-Install Java (must be Java 7)
+(I once needed to do this on a Edison that had been flashed a few times, and was complaining of broken packages).
+
+##Now let's install some basic infrastructure
+
+**Install Java (must be Java 7)**
 
     apt-get install openjdk-7-jdk
 
@@ -69,7 +81,8 @@ check if it worked by typing
 
 It should say 'java version "1.7.0_75"' or something like it
 
-Tomcat6 (Tomcat 7 apparently requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which I don't want to deal with right now, so stick with Tomcat6).
+**Now install Tomcat6** 
+Tomcat 6 is pretty old, but Tomcat 7 apparently requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which I don't want to deal with right now, so I'd advise that you stick with Tomcat6.
 
     apt-get install tomcat6
 
@@ -77,7 +90,7 @@ Check if Tomcat is working by going to the IP address of the Edison, port 8080 (
 
     apt-get install tomcat6-admin
 
-Now you have to get into the tomcat-users configuration file to set passwords. Use the Nano editing program (already on the Edison by default) to edit the file.  If you haven't used Nano before, have a look at this: http://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/). Simplest case: do your editing using the keyboard and arrow keys, push control-o then Enter to save, and control-x to quit.   
+Now you have to get into the tomcat-users configuration file to set passwords. 
 
     nano /etc/tomcat6/tomcat-users.xml
 
