@@ -266,7 +266,7 @@ And add this text in the file before saving and quitting Nano:
 
     Package: *
     Pin: release a=testing
-    Pin-Priority: 900*
+    Pin-Priority: 900
 
 Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install, and install the new hostapd.
 
