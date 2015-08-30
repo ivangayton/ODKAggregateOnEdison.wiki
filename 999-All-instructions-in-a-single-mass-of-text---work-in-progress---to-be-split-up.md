@@ -18,11 +18,17 @@ Which basically boils down to unpacking the archive, which generates a folder ca
 
 When the console says it's waiting for a device, connect the Edison to the computer with 2 USB cables (turns out it's one for power and the other for serial).
 
+If you're trying to re-flash an Edison that you've already installed, you should wipe it first using the instructions here:
+
+http://www.intel.com/support/edison/sb/CS-035280.htm#2
+
+Which boils down to connecting the Edison to your computer and deleting everything on the Edison.
+
 Install Screen on the host if you don't already have it; alternately install and learn to use PuTTY, which is probably better (and I think you may have to if you're doing this on Windows), but Screen works just fine for this purpose.
 
     sudo apt-get install screen
 
-Connect by typing (on the host):
+If you forget the "sudo", it will not work.  Once you start this process, go away for a while; it takes 10 or 12 minutes and you really don't want to interrupt it.  When it's done, you'll have a working basic Ubilinux (basically stripped-down Debian) distribution running on the Edison, which you can manage using a command line through a tty (teletype) interface over USB.  To get into the tty session, connect by typing (on the host):
 
     screen /dev/ttyUSB0 115200
 
