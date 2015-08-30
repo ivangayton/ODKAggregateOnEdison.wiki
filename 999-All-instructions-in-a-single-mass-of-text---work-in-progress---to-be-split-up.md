@@ -14,17 +14,17 @@ http://www.emutexlabs.com/ubilinux/29-ubilinux/218-ubilinux-installation-instruc
 
 Which basically boils down to unpacking the archive, which generates a folder called toFlash, in which there is a script called flashall.sh.  In your terminal, navigate to the toFlash folder and, before plugging the Edison into the computer, type:
 
-**sudo ./flashall.sh
+**sudo ./flashall.sh**
 
 When the console says it's waiting for a device, connect the Edison to the computer with 2 USB cables (turns out it's one for power and the other for serial).
 
 Install Screen on the host if you don't already have it; alternately install and learn to use PuTTY, which is probably better (and I think you may have to if you're doing this on Windows), but Screen works just fine for this purpose.
 
-**sudo apt-get install screen
+**sudo apt-get install screen**
 
 Connect by typing (on the host):
 
-**screen /dev/ttyUSB0 115200
+**screen /dev/ttyUSB0 115200**
 
 That should get you into a console running as a terminal for the Edison.  The terminal may be blank/empty at first, you might have to hit a random key (return works) to wake up the terminal.  You should, at some point, possibly after a long run of gibberish, get a login prompt. Log in as user root, password edison.
 
@@ -34,11 +34,11 @@ Change the hostname by editing /etc/hostname (change the 'ubilinux' to whatever 
 
 Reboot the Edison with this command:
 
-**reboot -h
+**reboot -h**
 
 From the tty connection, run ifconfig to get your IP address (it will be the one in wlan0).  Then you can connect via ssh, or reconnect with the USB cables if for some reason you can't ssh in.  Connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
 
-**ssh root@x.x.x.x
+**ssh root@x.x.x.x**
 
 By default on the newly flashed Edison the username is root, password edison.
 
@@ -47,7 +47,7 @@ If you don't know how to work on a UNIX command line, you will need to do a LOT 
 
 Run the updater to update all of the Debian packages
 
-**apt-get update
+**apt-get update**
 
 if there are problems with packages, run apt-get -f update (this happened once to me on a Edison that had been flashed a few times)
 
@@ -55,7 +55,7 @@ Now to install ODK Aggregate!
 
 Install Java (must be Java 7)
 
-**apt-get install openjdk-7-jdk
+**apt-get install openjdk-7-jdk**
 
 check if it worked by typing 
 
