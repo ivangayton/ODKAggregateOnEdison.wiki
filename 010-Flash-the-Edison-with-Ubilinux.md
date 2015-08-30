@@ -87,3 +87,16 @@ Your connection through Screen (the tty connection) should survive the reboot.  
     ifconfig
 
 This will spit out a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  If this happens, there's a good chance that you've connected the Edison to the internet on your Wi-fi network.
+
+
+---
+
+### optional at this stage: connect via ssh
+
+If you prefer getting the USB cables out of the setup, you can log into the Edison via SecureShell (ssh).  If you don't want to do this (there's no urgent need to do so just yet, though later it will be quite useful to be able to do it), you can continue with USB cables using Screen.  To use ssh, connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
+
+    ssh root@x.x.x.x
+
+By default on the newly flashed Edison the password for user "root" is "edison".  Whether you're logging in using Screen or ssh, the username and password are the same.
+
+---
