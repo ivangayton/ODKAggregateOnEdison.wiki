@@ -122,7 +122,11 @@ Tomcat 6 is pretty old, but Tomcat 7 requires extra configuration for ODK Aggreg
 
     apt-get install tomcat6
 
-Check if Tomcat is working by going to the IP address of the Edison, port 8080 (x.x.x.x:8080).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility
+Check if Tomcat is working by going to the IP address of the Edison, port 8080.  In case you didn't get this earlier, you can find your IP address by running the command
+
+ifconfig
+
+on the Edison. You should see a bunch of cryptic stuff, but one line (under the wlan0 section) should include a dotted quad like "inet addr:192.168.0.18" (the numbers will almost certainly be a bit different, particularly the last one). Then open a browser on any computer on the same network and type x.x.x.x:8080 into the address bar, with the x.x.x.x representing the IP address (the :8080 is to connect to the port that the Tomcat engine uses to communicate with the outside world).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility:
 
     apt-get install tomcat6-admin
 
