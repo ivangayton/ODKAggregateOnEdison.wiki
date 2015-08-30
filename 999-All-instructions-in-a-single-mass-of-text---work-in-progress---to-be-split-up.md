@@ -81,110 +81,104 @@ From inside the editor, add the following just before the end of the file (so ju
     <role rolename="admin"/>
     <user username="admin" password="admin" roles="admin,manager"/>
 or if using Tomcat 7 add the following:
+
     <role rolename="manager-gui"/>
     <role rolename="admin"/>
     <user username="admin" password="admin" roles="admin,manager-gui"/>
 
 By the way, if you're using Tomcat 7 (which I don't recommend at this stage), you'll need to modify the /etc/tomcat7/context.xml file.  Go to the opening tag <Context> and add an attribute inside the opening tag so it reads thus:
 
-**<Context useHttpOnly="false">**
+    <Context useHttpOnly="false">
 
 Now from the web browser you can access the manager webapp, which may be useful to deploy .war based apps, or maybe just to see what's running.  You may have to restart Tomcat so that the new roles take effect.
 
-**service tomcat6 restart**
+    service tomcat6 restart
 
 Now, if all is well, you can log into the Tomcat manager webapp using the username admin and password admin (or whatever ones you put into the tomcat-users.xml configuration doc).   
 
 Now install Postgres.  You could use MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use Nano to create the file /etc/apt/sources.list.d/pgdg.list, 
 
-**nano /etc/apt/sources.list.d/pgdg.list**
+    nano /etc/apt/sources.list.d/pgdg.list
 
 and inside the editor, add a line for the repository 
 
-**deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main**
+    deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main
 
 Save and quit Nano, and back on the command line install Postgres like this:
-** 
-apt-get install wget ca-certificates
-wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
-apt-get update
-apt-get upgrade
-apt-get install postgresql-9.4 postgresql-client
-**
+
+    apt-get install wget ca-certificates
+    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+    apt-get update
+    apt-get upgrade
+    apt-get install postgresql-9.4 postgresql-client
 
 Now set the root password for Postgres like this
-**
-su - postgres
-**
+
+    su - postgres
+
 which basically makes you into the user "postgres" and allows you to muck with the database
-**
-psql
-**
+
+    psql
+
 which runs the database command line
-**
-\password postgres
-**
+
+    \password postgres
+
 Yes, including the backslash!
-**
-all4one 
-**
-__or whatever
-**
-all4one 
-**
-__again
-**
-\q
-** 
+
+    all4one 
+
+or whatever, and now repeat the same thing again to confirm the password:
+
+   all4one 
+
+    \q
+
 to get out of postgres command line, and then
-**
-exit
-**  
+
+    exit
+
 to stop being the "postgres" user and get back to being root user
 
 # Now to turn the Edison into an access point
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
 
-**
-apt-get install dnsmasq
-**
+    apt-get install dnsmasq
 
-Unfortunately the version of hostapd in Ubilinux doesn't work with the hardware.  You need to upgrade to the testing version of hostapd.  Instructions about this are here: https://communities.intel.com/thread/60081.  Heres's the summary:
+Unfortunately the version of hostapd natively installed in Ubilinux doesn't work with the hardware.  You need to upgrade to the testing version of hostapd.  Instructions about this are here: https://communities.intel.com/thread/60081.  Heres's the summary:
 
-echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
+Set up Ubilinux to update with the repository for the "testing" versions of various tools:
 
-Now, add these lines to /etc/apt/preferences (create the file if it doesn't exist).
-**
-nano /etc/apt/preferences
-**
+    echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
+
+Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system) add these lines to /etc/apt/preferences (create the file if it doesn't exist).
+
+    nano /etc/apt/preferences
 
 And add this text:
-**
-Package: *
-Pin: release a=testing
-Pin-Priority: 900
-**
+
+    Package: *
+    Pin: release a=testing
+    Pin-Priority: 900*
+
 Now update packages so that the new hostapd will be in the visibe repos, and install it.
-**
-apt-get update
-apt-get -t testing install hostapd
-**
+
+    apt-get update
+    apt-get -t testing install hostapd
+
 Now you can configure the various files that need it: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
-**
-nano /etc/hostapd/hostapd.conf
-**
+
+    nano /etc/hostapd/hostapd.conf
 
 add an ssid name to the end (ssid=myeddie) and password wpa_passphrase=mypassword (the password must be at least 8 characters)
 
 Now edit the hostapd default configuration:
-**
-nano /etc/default/hostapd
-**
+
+    nano /etc/default/hostapd
 
 Scroll down for a while until you find the line starting with DAEMON_CONF, remove the "#" at the beginning (this is called "uncommenting"; it makes the line active rather than just a non-executed comment) and modify it to read:
-**
-DAEMON_CONF="/etc/hostapd/hostapd.conf"
-**
+
+    DAEMON_CONF="/etc/hostapd/hostapd.conf"
 
 Then edit /etc/network/interfaces, and uncomment the lines relevant to hostapd and add the line post-up service hostapd restart.  For some reason this seems to avoid you having to manually restart the hostapd service.  So the last block of /etc/network/interfaces looks like this:
 **
