@@ -37,9 +37,13 @@ If you don't know how to work on a UNIX command line, you will need to do a LOT 
 
 Use the Nano editing program (already on the Edison by default) to edit files on the Edison.  If you haven't used Nano before, have a look at this: http://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/). If you don't want to read that here's the upshot: do your editing in Nano using the keyboard and arrow keys, push control-o then Enter to save, and control-x to quit the program and return to the command line.   
 
-Set up the wireless by editing /etc/network/interfaces, commenting out auto usb0 and uncommenting wlan0, and sticking in the ssid and password for the nearest wifi access point.
+The first file to edit is /ect/network/interfaces.  
 
-    sudo nano /etc/hostname
+    nano /etc/network/interfaces
+
+This will open a file full of cryptic lines, some of which have hashmarks # in front of them.  The hashmarks are a convention for creating "comments"; they are not part of the functioning code in the file.  Some of the "comments" are actually working code that we don't want to run right now; this is called "commenting out" code.  Removing the hashmark beginning a line "uncomments" it, and it will be executed. This file actually contains many different possible network configurations, some of which are commented out and others active.  You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point.
+
+    nano /etc/hostname
 
 Change the hostname by editing /etc/hostname (change the 'ubilinux' to whatever you want to call the Edison ('edison-aggregate' in my example).
 
