@@ -162,7 +162,9 @@ Now from the web browser you can access the manager webapp, which may be useful 
 
 Now, if all is well, you can log into the Tomcat manager webapp using the username admin and password admin (or whatever ones you put into the tomcat-users.xml configuration doc).   
 
-Now install Postgres.  You could use MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use Nano to create the file /etc/apt/sources.list.d/pgdg.list, 
+**Install PostgreSQL**
+
+PostgreSQL is a database, which ODK Aggregate will use to store and manipulate data behind the scenes.  It's often called Posgres for short.  It's a pretty advanced database, and you could use a simpler one called MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use Nano to create the file /etc/apt/sources.list.d/pgdg.list, 
 
     nano /etc/apt/sources.list.d/pgdg.list
 
