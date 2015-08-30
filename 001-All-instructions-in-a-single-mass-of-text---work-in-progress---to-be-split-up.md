@@ -226,9 +226,12 @@ Symlink the Nginx folder to /home, again to avoid running out of room on the Edi
     mv /usr/share/nginx/www /home/edison
     ln -s /home/edison/www/ /usr/share/nginx/www
 
-Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  
+Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.  
 
 # Now to turn the Edison into an access point
+
+From here on in, we're not going to use the internet connection anymore.  We'll now turn the Edison into its own access point, which is the whole point of the exercise: to produce a webserver that implements ODK Aggregate fully offline! The Edison will be a server on a Local Area Network (LAN) that it establishes using its wifi transceiver.  This is a bit like a mobile phone providing a "mobile hotspot" (or whatever the Apple marketroids call it on the iPhone), except that it's running an actual webserver rather than sharing an internet connection.
+
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
 
     apt-get install dnsmasq
