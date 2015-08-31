@@ -294,7 +294,11 @@ Scroll down for a while until you find the line starting with DAEMON_CONF, remov
 
     DAEMON_CONF="/etc/hostapd/hostapd.conf"
 
-Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up), and uncomment the lines relevant to hostapd and add the line post-up service hostapd restart.  For some reason this seems to avoid you having to manually restart the hostapd service.  So the /etc/network/interfaces should look like this:
+Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up).
+
+   nano /etc/network/interfaces
+
+Uncomment the lines relevant to hostapd.  While you're in there, add the line "post-up service hostapd restart".  For some reason this seems to avoid you having to manually restart the hostapd service.  When you're done, the interfaces file should look like this:
 
     # interfaces(5) file used by ifup(8) and ifdown(8)
     auto lo
@@ -308,8 +312,8 @@ Then edit /etc/network/interfaces (remember this one? It's where you set up the 
     #auto wlan0
     #iface wlan0 inet dhcp
         # For WPA
-    #    wpa-ssid BeaucoupFish
-    #    wpa-psk CQWRSBPU
+    #    wpa-ssid virusnet
+    #    wpa-psk lebowski
         # For WEP
         #wireless-essid Emutex
         #wireless-mode Managed
@@ -320,9 +324,6 @@ Then edit /etc/network/interfaces (remember this one? It's where you set up the 
         post-up service hostapd restart
         address 192.168.42.1
         netmask 255.255.255.0   
-
-
-
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
