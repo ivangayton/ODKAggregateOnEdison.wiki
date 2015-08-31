@@ -336,9 +336,9 @@ Basically I can't get this last bit (local DNS lookup) working reliably, which m
 # Now set up ODK Aggregate itself
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
 
-https://opendatakit.org/downloads/download-info/odk-aggregate-v1-0-4-linux-x64-installer-run/
+https://opendatakit.org/downloads/
 
-You'll have to run that on a non-headless machine.  So you can't run the installer on the Edison, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
+Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu).  You'll have to run that on a non-headless machine.  So you can't run the installer on the Edison, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
 
 If you've downloaded the install to a UNIX machine, you may need to make it executable:
 
