@@ -284,7 +284,7 @@ Now you can configure the various files that need to be fiddled to run an AP: /e
 add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file, about 1600 lines long); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v, which takes you to the end of the file.  When you're done editing the end of the file should look like:
 
     ssid=EdisonAggregate
-    password=lebowski
+    wpa_passphrase=lebowski
 
 Now edit the hostapd default configuration:
 
