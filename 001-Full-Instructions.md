@@ -239,10 +239,27 @@ Symlink the Nginx folder to /home, again to avoid running out of room on the Edi
     mv /usr/share/nginx/www /home/edison
     ln -s /home/edison/www /usr/share/nginx/www
 
-
 If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
 
 Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
+
+Here's a sample of the HTML for a really basic welcome screen.  You can replace the text in index.html with this, or 
+
+    <html>
+    <head>
+    <title>ODK Aggregate in your pocket</title>
+    </head>
+    <body bgcolor="white" text="black">
+    <center><h1>Welcome to the Missing Maps Micro-server.</h1>
+    <p>You are not on the internet. This page is hosted on a tiny server in someone's pocket.</p>
+    <p> Here is the local <a href="http://192.168.42.1:8080/ODKAggregate">Aggregate server.</a> Connect to it to upload blank forms and download completed forms. Use the same URL to connnect your ODK Collect applications on your surveyor's phones to the server.</p>
+    <p>You should install ODKCollect on your phone. Get it <a href="/files/ODK Collect v1.4.6 rev 1051.apk" download>here</a>.</p>
+    <p>Here, for that matter, is a copy of <a href="/files/net.osmand.plus_212.apk" download>OSMAND</a> which should be very helpful for navigating.</p>
+    <p>And here is the OSMAND <a href="/files/South_Kivu.obf" download>map file for South Kivu</a>.</p>
+    <h2>Good luck and try not to get shot!</h2>
+    </center>
+    </body>
+    </html>
 
 # Now to turn the Edison into an access point
 
