@@ -243,7 +243,7 @@ If you know how to run a webserver, bully for you, you'll almost certainly do so
 
 Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
 
-Here's a sample of the HTML for a really basic welcome screen.  You can replace the text in index.html with this, or 
+Here's a sample of the HTML for a really basic welcome screen.  You can replace the text in /usr/share/nginx/www/index.html with this, or copy it into a file, call it index.html and copy it over to the Edison, or make your own web page.  
 
     <html>
     <head>
@@ -260,6 +260,12 @@ Here's a sample of the HTML for a really basic welcome screen.  You can replace 
     </center>
     </body>
     </html>
+
+If you also add a folder for files:
+
+    mkdir /usr/share/nginx/www/files/
+
+and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  
 
 # Now to turn the Edison into an access point
 
