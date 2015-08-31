@@ -373,9 +373,9 @@ Then copy the .war file over to the Edison, directly into the Tomcat webapps fol
 
     scp /path/to/file/ODKAggregate.war root@x.x.x.x:/var/lib/tomcat6/webapps/
 
-Restart Tomcat to load the .war file and get the server running
+Restart Tomcat to load the .war file and get the server running.
 If it refuses to unpack, but has enough room, try uploading the .war file from the admin webapp
 
     service tomcat6 restart
 
-Go to the webapp at x.x.x.x:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones just need to be pointed to x.x.x.x:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+Go to the webapp at 192.168.42.1:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://192.168.42.1:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
