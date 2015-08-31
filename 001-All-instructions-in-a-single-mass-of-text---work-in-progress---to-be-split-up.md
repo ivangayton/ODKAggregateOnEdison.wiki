@@ -344,7 +344,9 @@ If you've downloaded the install to a UNIX machine, you may need to make it exec
 
     chmod +x /path/to/installer
 
-Double-click it to run it.  Make sure you give it the right IP address or hostname (remember I made you do that last step?).  I used all default settings, and username "odk_user" and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance and Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
+Double-click it to run it.  Make sure you give it the right IP address or hostname (remember I made you do that last step?).  So, assuming you've done everything according to the instructions on this page, the IP address of your instance is 192.168.42.1, so that's what you'll tell the ODK Aggregate installer is you internet-visible IP address.
+
+I used all default settings, leaving the username "odk_user" (the default) and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance I used Ivan, and the Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
 Copy the Postgres configuration script onto the Edison using scp (or whatever you prefer).
 
