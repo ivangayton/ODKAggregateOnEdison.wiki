@@ -408,7 +408,7 @@ Download the ODK Aggregate installer for your __host__ platform (you're back on 
 
 https://opendatakit.org/downloads/
 
-Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu, you pick the one that fits your computer).  You can't run the installer on the Edison because it doesn't have a desktop, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
+Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu, you pick the one that fits your computer).  You can't run the installer on the Edison becayuse it doesn't have a desktop, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
 
 If you've downloaded the install to a UNIX machine, you may need to make it executable:
 
@@ -418,12 +418,47 @@ Double-click the installer to run it.  Assuming you've done everything according
 
 I used all default settings, leaving the username "odk_user" (the default) and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance I used Ivan, and the Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
-Copy the Postgres configuration script onto the Edison using scp (or whatever you prefer).
+**The specific steps for the ODK Aggregate installer**
+These are not code but I've put them in a code box as they are very specific steps to follow:
+    I accept the agreement -> forward
+    Choose a folder to create the files which will then be uploaded to the Edison -> forward
+    PostgreSQL -> forward
+    -> forward
+    -> forward
+    No, I do not have an SSL certificate -> forward
+    HTTP/1.1 connector port: 8080 (leave as default), 
+    Internet-visible IP address or DNS name: mm (or whatever name you used)-> forward
+    -> forward
+    Database port number: 5432, Database server (leave as default)
+    hostname: 127.0.0.1 (leave as default) -> forward
+    Database username: odk_user (leave as default)
+    Database password: all4one (remember you set this up when configuring Postgres?)
+    Retype password: all4one -> forward
+    Database Name: odk_prod, Database Schema Name: odk_prod -> forward
+    Name of your instance: Missing Maps (or whatever you want) -> forward
+    ODK Aggregate Username: surveyor (or whatever you want, but remember it) -> forward
+    -> forward
+
+The installer will now generate a folder where you specified, containing three files, one called create_db_and_user.sql, one called ODKAggregate.war, and one called README.html (the latter which probably popped up in a web browser exhorting you to complete the installation).  
+
+##Now get these files onto the Edison to build the server!
+
+The easiest way to do this is to use a tool called scp (Secure Copy).  This is closely related to ssh (Secure Shell, the tool you might have used to talk to the Edison in the optional step near the beginning). The scp utility basically moves files between computers in a secure fashion; for our purposes at the moment we don't care so much about security as we do about a practical method to copy data onto a computer without any kind of obvious file manager or graphical user interface!  
+
+First you'll need to connect to the Edison's AP.  Go to your wireless settings on your computer, and connect to the wireless of the Edison (if you've used the precise settings from this page, it's called MissingMaps, and the password is lebowski).  Once you're on, you should be able to connect to the Edison directly.  You can test this by opening a browser and simply typing "mm" or whatever you've used as a name for your server in the DNS setup; it should take you to the "welcome to nginx" page, proving that you're in contact with the Edison.
+
+Copy the Postgres configuration script onto the Edison using scp.
+
+**These commands are to your computer in a terminal, not to the Edison!**
 
     scp /path/to/create_db_and_user.sql root@mm:/home/edison
     scp /path/to/ODKAggregate.war root@mm:/home/edison
 
-Run that script in postgres: 
+Now, still from your computer, connect to the Edison by ssh:
+
+    ssh root@mm
+
+or just use Screen from your computer again.  Log into the command line of the Edison (back to running commands on the Edison now) and set up the database like this
 
     su - postgres
     psql
@@ -435,20 +470,21 @@ a bunch of echo commands in caps appear, then you're dumped into a postgres comm
     \q 
     exit 
 
-Then copy the .war file over to the Edison, directly into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
+Now copy the .war file from /home/edison/ (where you put it using scp from your computer) into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
 
     cp /home/edison/ODKAggregate.war /var/lib/tomcat6/webapps/
 
-Restart Tomcat to load the .war file and get the server running.
-If it refuses to unpack, but has enough room, try uploading the .war file from the admin webapp
+It should start working right away.  If it doesn't try the following:
 
     service tomcat6 restart
 
-Go to the webapp at http://mm:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://mm/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+Now you should have a working ODK Aggregate server!  However, it's still unsecured.  Go to the webapp at http://mm:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  The default password is aggregate.  Change that immediately or Aggregate will continue harassing you about it (I made it all4one, but you can use whatever password you want).  You can also create more users, which is a good idea if you want your mappers to be able to upload their work but you don't want them accidentally erasing something!  The phones with ODK Collect just need to be pointed to http://mm/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
 
 **If you have trouble connecting to "mm" or whatever you've used as the name for the IP address, you can always replace the "mm" with the actual IP address of the Edison, which if you've followed everything here scrupulously will be 192.168.0.1.
 
 ##Put the downloadable resources in the Nginx folder
+
+This is very useful if you want to set up people's phones without the internet!  You can install ODK Collect without having access to the Play Store (and without the hassle of doing it from a computer with a USB cable).  You can also provide them with OSMAND (offline map viewer from the OpenStreetMap community, which I hope you're contributing to with the data you gather), and a map file for OSMAND (the use of all these programs is way beyond the scope of this already bloated tutorial, so please read up on that elsewhere)!
 
 Add a folder for files:
 
@@ -456,6 +492,6 @@ Add a folder for files:
 
 and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  The final link, to the map of South Kivu, is a placeholder (we are using it for a mapping project in South Kivu province of the Democratic Republic of the Congo); you probably want to change that to something else, assuming you want to include a map at all.
 
-Upload them using scp:
+Upload them using scp from your computer:
 
-    scp /path/to/thingyouwannaupload root@mm:/usr/share/nginx/www/files/
+    scp /path/to/thingyouwannauploadfromyourcomputer root@mm:/usr/share/nginx/www/files/
