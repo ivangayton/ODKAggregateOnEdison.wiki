@@ -423,11 +423,6 @@ a bunch of echo commands in caps appear, then you're dumped into a postgres comm
     \q 
     exit 
 
-Move the Tomcat webapps folder onto the Home partition and symlink it, again to save space on the root partition.
-
-    mv /var/lib/tomcat6/webapps /home/edison/
-    ln -s /home/edison/webapps /var/lib/tomcat6/webapps
-
 Then copy the .war file over to the Edison, directly into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
 
     scp /path/to/file/ODKAggregate.war root@x.x.x.x:/var/lib/tomcat6/webapps/
