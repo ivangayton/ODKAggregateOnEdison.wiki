@@ -388,7 +388,7 @@ Now kill the special version of the dchp server (udchpd) that is specifically bu
 
     nano /etc/hostapd/udhcpd-for-hostapd.conf
 
-At the top there's a line that says interface eth0, change that to 
+At the top there's a line that says `interface wlan0  #default: eth0`, change that to 
 
     interface lo
 
