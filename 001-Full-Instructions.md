@@ -302,21 +302,27 @@ At some point it will ask permission to restart services during package updates 
 
 It will then ask if you want to install the package maintainer's version of the configuration file or keep your own; enter "N" to refuse the package maintainer's version.  You need to retain the original Ubilinux version of the configuration script /etc/init.d/hostapd, which is customized for the Edison.  To reiterate: do NOT accept the package maintainers version of the configuration file!
 
+Now to install some tools that will help us set up a DNS nameserver (this allows us to specify what names connect to what IP addresses for all devices on the network, the upshot of which is you can tell people "connect to this wifi network, and then type this easily-remembered name into a browser, and you'll be connected to the Edison's welcome page, which will then provide you with everything else that you need).  
+
     apt-get install dnsutils
 
 Specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver)
 
     dig @127.0.0.1 localhost
 
-in /ect/hosts add:
+In the hosts file, which on any computer tells it what names it should associate with various IP addresses, add whatever name you want people to use to connect to your Edison (I'm using mm, which stands for Missing Maps, and happens to be very short and easy to type):
 
-    192.168.42.1 mm
+    nano /etc/hosts
 
-Now we need to turn off the other DCHP server, which is called udchpd (that's the BusyBox-based server)
+And add the line:
 
-    nano /ect/default/udchpd
+    192.168.0.1 mm
 
-find line DHCPD_ENABLED="yes", and comment it out. 
+    nano /etc/dnsmasq.conf
+
+Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark)
+
+
 
 **Now configure the AP**
 
@@ -365,7 +371,7 @@ Uncomment the lines relevant to hostapd.  While you're in there, add the line "p
     auto wlan0
     iface wlan0 inet static
         post-up service hostapd restart
-        address 192.168.42.1
+        address 192.168.0.1
         netmask 255.255.255.0   
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
@@ -421,4 +427,4 @@ If it refuses to unpack, but has enough room, try uploading the .war file from t
 
     service tomcat6 restart
 
-Go to the webapp at 192.168.42.1:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://192.168.42.1:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+Go to the webapp at 192.168.0.1:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://192.168.0.1:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
