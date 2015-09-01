@@ -312,6 +312,12 @@ in /ect/hosts add:
 
     192.168.42.1 mm
 
+Now we need to turn off the other DCHP server, which is called udchpd (that's the BusyBox-based server)
+
+    nano /ect/default/udchpd
+
+find line DHCPD_ENABLED="yes", and comment it out. 
+
 **Now configure the AP**
 
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
