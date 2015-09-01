@@ -5,6 +5,7 @@ I'm doing this from an Ubuntu laptop.  If you're using Windows or OSX, you'll pr
 You'll need to have wireless Internet wherever you are doing this setup; you'll have to download and install a lot of stuff onto the Edison through its wifi connection.  You will, of course, also need to know the network name and password for said wifi.  
 
 **Download and install the Ubilinux operating system for the Edison**
+
 Get the Ubilinux distro here:
 
 http://www.emutexlabs.com/ubilinux
