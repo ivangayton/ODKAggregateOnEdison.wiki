@@ -265,16 +265,16 @@ And paste in the following with your own tweaks to taste:
 
     <html>
     <head>
-    <title>ODK Aggregate in your pocket</title>
+    <title>ODK Aggregate in your pocket courtesy of the Missing Maps</title>
     </head>
     <body bgcolor="white" text="black">
     <center><h1>Welcome to the Missing Maps Micro-server.</h1>
-    <p>You are not on the Internet. This page is hosted on a tiny server in someone's pocket.</p>
+    <p>You are not on the Internet. This page is hosted on a tiny server near you.</p>
     <p> Here is the local <a href="http://mm:8080/ODKAggregate">Aggregate server.</a> Connect to it to upload blank forms and download completed forms. Use the same URL to connnect your ODK Collect applications on your surveyor's phones to the server.</p>
     <p>You should install ODKCollect on your phone. Get it <a href="/files/ODK Collect v1.4.6 rev 1051.apk" download>here</a>.</p>
     <p>Here, for that matter, is a copy of <a href="/files/net.osmand.plus_212.apk" download>OSMAND</a> which should be very helpful for navigating.</p>
     <p>And here is the OSMAND <a href="/files/South_Kivu.obf" download>map file for South Kivu</a>.</p>
-    <h2>Good luck and try not to get shot!</h2>
+    <h2>Good luck, stay safe, and support free software and open data!</h2>
     </center>
     </body>
     </html>
@@ -287,7 +287,7 @@ For that matter, I've included links to downloadable resources, which of course 
 
 From here on in, we're not going to use the internet connection anymore.  We'll now turn the Edison into its own access point, which is the whole point of the exercise: to produce a webserver that implements ODK Aggregate fully offline! The Edison will be a server on a Local Area Network (LAN) that it establishes using its wifi transceiver.  This is a bit like a mobile phone providing a "mobile hotspot" (or whatever the Apple marketroids call it on the iPhone), except that it's running an actual web server rather than sharing an Internet connection.
 
-**Install hostapd, dnsmasq, and OTHER NEEDED STUFF**
+**Install hostapd, dnsmasq, and dnsutils**
 
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
 
