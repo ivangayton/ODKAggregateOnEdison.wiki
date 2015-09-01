@@ -271,6 +271,8 @@ and upload the latest versions of ODK Collect and Osmand on them (and ensure the
 
 From here on in, we're not going to use the internet connection anymore.  We'll now turn the Edison into its own access point, which is the whole point of the exercise: to produce a webserver that implements ODK Aggregate fully offline! The Edison will be a server on a Local Area Network (LAN) that it establishes using its wifi transceiver.  This is a bit like a mobile phone providing a "mobile hotspot" (or whatever the Apple marketroids call it on the iPhone), except that it's running an actual webserver rather than sharing an internet connection.
 
+**Install hostapd, dnsmasq, and OTHER NEEDED STUFF**
+
 You'll need to install dnsmasq and hostapd.  These are programs that will allow the Edison to be an access point without requiring a router to connect to it.
 
     apt-get install dnsmasq
@@ -299,6 +301,18 @@ Now run an update so that the testing repos will be included in those scanned by
 At some point it will ask permission to restart services during package updates without asking permission, use the arrow keys to toggle to say "Yes" and let it carry on.  
 
 It will then ask if you want to install the package maintainer's version of the configuration file or keep your own; enter "N" to refuse the package maintainer's version.  You need to retain the original Ubilinux version of the configuration script /etc/init.d/hostapd, which is customized for the Edison.  To reiterate: do NOT accept the package maintainers version of the configuration file!
+
+    apt-get install dnsutils
+
+Specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver)
+
+    dig @127.0.0.1 localhost
+
+in /ect/hosts add:
+
+    192.168.42.1 mm
+
+**Now configure the AP**
 
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
