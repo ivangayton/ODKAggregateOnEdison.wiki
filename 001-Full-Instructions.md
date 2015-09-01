@@ -332,14 +332,6 @@ Or whatever you want as the name that people will use to connect to your Edison 
 
 Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark)
 
-Now kill the special version of the dchp server (udchpd) that is specifically built for hostapd:
-
-    nano /etc/hostapd/udhcpd-for-hostapd.conf
-
-At the top there's a line that says interface eth0, change that to 
-
-    interface lo
-
 **Now configure the AP**
 
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
@@ -392,11 +384,13 @@ Uncomment the lines relevant to hostapd.  While you're in there, add the line "p
 
 Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
 
-###Help needed: DNS name server
+Now kill the special version of the dchp server (udchpd) that is specifically built for hostapd:
 
-Now we want to set up a DNS name so that you can access the server using a nme rather than four-number IP address.  Some edifying information here: https://www.linux.com/learn/tutorials/516220-dnsmasq-for-easy-lan-name-services.  
+    nano /etc/hostapd/udhcpd-for-hostapd.conf
 
-Basically I can't get this last bit (local DNS lookup) working reliably, which makes the whole thing less fun.  The Aggregate server needs a static IP to work properly since it begins by a redirect to a hard-coded address.  So we'll be setting up the AP with a static IP, which is OK, but now the users have to enter a dotted quad (192.168.42.1) instead of a nice easy phrase ("server" or "edison-aggregate") in their browsers.  Meh.  Oh, well, there'll be a way to get that working, just need to do some research.  
+At the top there's a line that says interface eth0, change that to 
+
+    interface lo
 
 # Now set up ODK Aggregate itself
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
