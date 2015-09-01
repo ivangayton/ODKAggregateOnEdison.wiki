@@ -112,6 +112,7 @@ By default on the newly flashed Edison the password for user "root" is "edison".
 ---
 
 ##Now let's install some basic infrastructure
+
 Assuming you've logged in again (as user "root" with password "edison", either via ssh or Screen), you're now on a command line with a basic, running Ubilinux distro connected to the internet.  Good to go.  
 
 **Run the updater to update all of the Debian packages**
@@ -408,7 +409,7 @@ Download the ODK Aggregate installer for your __host__ platform (you're back on 
 
 https://opendatakit.org/downloads/
 
-Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu, you pick the one that fits your computer).  You can't run the installer on the Edison becayuse it doesn't have a desktop, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
+Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu, you pick the one that fits your computer).  You can't run the installer on the Edison because it doesn't have a desktop, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
 
 If you've downloaded the install to a UNIX machine, you may need to make it executable:
 
@@ -419,7 +420,9 @@ Double-click the installer to run it.  Assuming you've done everything according
 I used all default settings, leaving the username "odk_user" (the default) and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance I used Ivan, and the Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
 **The specific steps for the ODK Aggregate installer**
+
 These are not code but I've put them in a code box as they are very specific steps to follow:
+
     I accept the agreement -> forward
     Choose a folder to create the files which will then be uploaded to the Edison -> forward
     PostgreSQL -> forward
