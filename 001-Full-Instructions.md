@@ -409,7 +409,8 @@ I used all default settings, leaving the username "odk_user" (the default) and p
 
 Copy the Postgres configuration script onto the Edison using scp (or whatever you prefer).
 
-    scp /path/to/create_db_and_user.sql edison@192.168.0.8:/home/edison
+    scp /path/to/create_db_and_user.sql root@192.168.0.1:/home/edison
+    scp /path/to/ODKAggregate.war root@192.168.0.1:/home/edison
 
 Run that script in postgres: 
 
@@ -425,7 +426,7 @@ a bunch of echo commands in caps appear, then you're dumped into a postgres comm
 
 Then copy the .war file over to the Edison, directly into the Tomcat webapps folder, which is cleverly hidden in /var/lib/tomcat6/webapps.
 
-    scp /path/to/file/ODKAggregate.war root@x.x.x.x:/var/lib/tomcat6/webapps/
+    cp /home/edison/ODKAggregate.war /var/lib/tomcat6/webapps/
 
 Restart Tomcat to load the .war file and get the server running.
 If it refuses to unpack, but has enough room, try uploading the .war file from the admin webapp
