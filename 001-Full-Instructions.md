@@ -422,8 +422,8 @@ I used all default settings, leaving the username "odk_user" (the default) and p
 
 Copy the Postgres configuration script onto the Edison using scp (or whatever you prefer).
 
-    scp /path/to/create_db_and_user.sql root@192.168.0.1:/home/edison
-    scp /path/to/ODKAggregate.war root@192.168.0.1:/home/edison
+    scp /path/to/create_db_and_user.sql root@mm:/home/edison
+    scp /path/to/ODKAggregate.war root@mm:/home/edison
 
 Run that script in postgres: 
 
@@ -446,7 +446,9 @@ If it refuses to unpack, but has enough room, try uploading the .war file from t
 
     service tomcat6 restart
 
-Go to the webapp at 192.168.0.1:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://192.168.0.1:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+Go to the webapp at http://mm:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://mm/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+
+**If you have trouble connecting to "mm" or whatever you've used as the name for the IP address, you can always replace the "mm" with the actual IP address of the Edison, which if you've followed everything here scrupulously will be 192.168.0.1.
 
 ##Put the downloadable resources in the Nginx folder
 
