@@ -30,6 +30,14 @@ To get into the tty session, connect by typing (on the host):
 
     screen /dev/ttyUSB0 115200
 
+On a Mac, this will look like:
+
+    ls /dev/tty.usb*
+
+then, using the identifier your found (if you have more than one USB device you may need to do the previous line twice, once with the Edison unplugged and once with it plugged in and look for the one that appears the second time):
+
+    screen /dev/tty.usbserial-xxxxx 115200
+
 That should get you into a console running as a terminal for the Edison.  The terminal may be blank/empty at first, you might have to hit a random key (shift or return) to wake up the terminal.  You should, at some point, possibly after a long run of gibberish, get a login prompt. Log in as user root, using password edison.
 
 ### The remainder of these instructions are to by typed into the Edison's command line.  
@@ -160,7 +168,7 @@ Again confirm the install with a Y.  This is pretty quick, as long as you're not
 
 Now, just for fun, check if Tomcat is working by going to the IP address of the Edison, port 8080.  In case you didn't get this earlier, you can find your IP address by running the command
 
-ifconfig
+    ifconfig
 
 on the Edison. You should see a bunch of cryptic stuff, but one line (under the wlan0 section) should include a dotted quad like "inet addr:192.168.0.35" (the numbers will almost certainly be a bit different, particularly the last one). Then open a browser on any computer on the same network and type x.x.x.x:8080 into the address bar, with the x.x.x.x representing the IP address (the :8080 is to connect to the port that the Tomcat engine uses to communicate with the outside world).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility:
 
