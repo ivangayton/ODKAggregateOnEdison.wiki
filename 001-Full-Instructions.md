@@ -26,6 +26,8 @@ When the console says it's waiting for a device, connect the Edison to the compu
 
 Once you start this process, go away for a while; it takes 10 or 12 minutes and you really don't want to interrupt it.  Go get some fresh air, kiss your significant other, or have some nachos.
 
+**Connect to the Edison from your computer and configure it to access the Internet**
+
 When the flashing is done, you should have a working basic Ubilinux (basically stripped-down Debian) distribution running on the Edison, which you can manage using a command line through a tty (teletype) interface over USB.  The easiest way to do this is with a program called Screen.  If you don't have that on your computer, you can get it like this:
 
     sudo apt-get install screen
