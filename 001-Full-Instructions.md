@@ -322,9 +322,7 @@ Now to install some tools that will help us set up a DNS nameserver (this allows
 
     apt-get install dnsutils
 
-What we need to do is to specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver)
-
-    dig @127.0.0.1 localhost
+What we need to do is to specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver).  
 
 In the hosts file, which on any computer tells it what names it should associate with various IP addresses, add whatever name you want people to use to connect to your Edison (I'm using mm, which stands for Missing Maps, and happens to be very short and easy to type):
 
@@ -340,7 +338,7 @@ Now set up the range of IP addresses offered by the Edison.
 
     nano /etc/dnsmasq.conf
 
-Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark)
+Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark at the beginning of the line)
 
 **Now configure the AP**
 
