@@ -306,7 +306,7 @@ Now to install some tools that will help us set up a DNS nameserver (this allows
 
     apt-get install dnsutils
 
-Specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver)
+What we need to do is to specify what nameserver you want to contact; contact localhost instead of internet (this is part of dhcp, which not only serves an IP address but also tells the client who to use as a nameserver)
 
     dig @127.0.0.1 localhost
 
@@ -317,6 +317,8 @@ In the hosts file, which on any computer tells it what names it should associate
 And add the line:
 
     192.168.0.1 mm
+
+Or whatever you want as the name that people will use to connect to your Edison (you could use eddie, or DavidLeeRoth, or whatever, instead of mm).  
 
     nano /etc/dnsmasq.conf
 
