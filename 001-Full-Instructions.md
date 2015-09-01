@@ -322,7 +322,13 @@ And add the line:
 
 Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark)
 
+Now kill the special version of the dchp server (udchpd) that is specifically built for hostapd:
 
+    nano /etc/hostapd/udhcpd-for-hostapd.conf
+
+At the top there's a line that says interface eth0, change that to 
+
+    interface lo
 
 **Now configure the AP**
 
