@@ -361,7 +361,7 @@ Scroll down for a while until you find the line starting with DAEMON_CONF, remov
 
 Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up).
 
-   nano /etc/network/interfaces
+    nano /etc/network/interfaces
 
 Uncomment the lines relevant to hostapd.  While you're in there, add the line "post-up service hostapd restart".  For some reason this seems to avoid you having to manually restart the hostapd service.  When you're done, the interfaces file should look like this:
 
