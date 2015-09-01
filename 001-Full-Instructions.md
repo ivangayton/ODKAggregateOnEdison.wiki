@@ -245,7 +245,7 @@ On your host computer, open a web browswer and type in the IP address of the Edi
 Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
 
     mv /usr/share/nginx/www /home/edison
-    ln -s /home/edison/www /usr/share/nginx/www
+    ln -s /home/edison/www/ /usr/share/nginx/www
 
 If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
 
