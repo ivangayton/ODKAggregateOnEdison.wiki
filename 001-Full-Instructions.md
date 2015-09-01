@@ -281,11 +281,7 @@ And paste in the following with your own tweaks to taste:
 
 By the way, note that I've included a link to the ODK Aggregate server on the website (http://mm:8080/ODKAggregate).  This is, of course, assuming that you're going to make your site name mm (which stands for Missing Maps, the first project for which this server is being deployed). This needs to match the DNS name you enter into the /etc/hosts file in the next section (where you configure the Edison as an Access Point), and when you set up your actual ODK Aggregate server (the last step in this whole process), you will need to give this name to the Aggregate setup script, otherwise the link from your welcome page will fail.   
 
-For that matter, I've included links to downloadable resources, which of course are not present at the moment.  If you also add a folder for files:
-
-    mkdir /usr/share/nginx/www/files/
-
-and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  The final link, to the map of South Kivu, is a placeholder (we are using it for a mapping project in South Kivu province of the Democratic Republic of the Congo); you probably want to change that to something else, assuming you want to include a map at all.
+For that matter, I've included links to downloadable resources, which of course are not present at the moment.  We'll add those later, when we've established an ssh connection to the server (after the next step of turning the Edison into an Access Point).  
 
 # Now to turn the Edison into an access point
 
@@ -451,3 +447,15 @@ If it refuses to unpack, but has enough room, try uploading the .war file from t
     service tomcat6 restart
 
 Go to the webapp at 192.168.0.1:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  Default password is aggregate.  Change that (I made it all4one).  The phones with ODK Collect just need to be pointed to http://192.168.0.1:8080/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
+
+##Put the downloadable resources in the Nginx folder
+
+Add a folder for files:
+
+    mkdir /usr/share/nginx/www/files/
+
+and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  The final link, to the map of South Kivu, is a placeholder (we are using it for a mapping project in South Kivu province of the Democratic Republic of the Congo); you probably want to change that to something else, assuming you want to include a map at all.
+
+Upload them using scp:
+
+    scp /path/to/thingyouwannaupload root@mm:/usr/share/nginx/www/files/
