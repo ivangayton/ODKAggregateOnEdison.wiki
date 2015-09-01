@@ -451,12 +451,12 @@ Copy the Postgres configuration script onto the Edison using scp.
 
 **These commands are to your computer in a terminal, not to the Edison!**
 
-    scp /path/to/create_db_and_user.sql root@mm:/home/edison
-    scp /path/to/ODKAggregate.war root@mm:/home/edison
+    scp /path/to/create_db_and_user.sql root@192.168.0.1:/home/edison
+    scp /path/to/ODKAggregate.war root@192.168.0.1:/home/edison
 
 Now, still from your computer, connect to the Edison by ssh:
 
-    ssh root@mm
+    ssh root@192.168.0.1
 
 or just use Screen from your computer again.  Log into the command line of the Edison (back to running commands on the Edison now) and set up the database like this
 
@@ -494,4 +494,4 @@ and upload the latest versions of ODK Collect and Osmand on them (and ensure the
 
 Upload them using scp from your computer:
 
-    scp /path/to/thingyouwannauploadfromyourcomputer root@mm:/usr/share/nginx/www/files/
+    scp /path/to/thingyouwannauploadfromyourcomputer root@192.168.0.1:/usr/share/nginx/www/files/
