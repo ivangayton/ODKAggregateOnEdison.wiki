@@ -250,7 +250,7 @@ On your host computer, open a web browswer and type in the IP address of the Edi
 
 Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
 
-    mv /usr/share/nginx/www /home/edison
+    mv /usr/share/nginx/www /home/edison/
     ln -s /home/edison/www/ /usr/share/nginx/www
 
 If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
@@ -258,6 +258,10 @@ If you know how to run a webserver, bully for you, you'll almost certainly do so
 Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
 
 Here's a sample of the HTML for a really basic welcome screen.  You can replace the text in /usr/share/nginx/www/index.html with this, or copy it into a file, call it index.html and copy it over to the Edison, or make your own web page.  
+
+    nano /usr/share/nginx/www/index.html
+
+And paste in the following with your own tweaks to taste:
 
     <html>
     <head>
