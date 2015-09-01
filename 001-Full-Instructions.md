@@ -97,7 +97,7 @@ Your connection through Screen (the tty connection) should survive the reboot.  
 
     ifconfig 
 
-This will spit out a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  
+This will spit out a bunch of text that should include your dotted-quad IP address (in the form x.x.x.x; it will be the one in wlan0, perhaps something like 192.168.1.212).  If you do not see this, your Edison is not connected to the Internet, and the following steps will not work.  
 
 ---
 
