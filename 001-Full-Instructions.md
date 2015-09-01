@@ -2,6 +2,8 @@
 
 I'm doing this from an Ubuntu laptop.  If you're using Windows or OSX, you'll probably have to do some different stuff, at least up until the point where you've got the operating system installed on the Edison.
 
+You'll need to have wireless Internet wherever you are doing this setup; you'll have to download and install a lot of stuff onto the Edison through its wifi connection.  You will, of course, also need to know the network name and password for said wifi.  
+
 Get the Ubilinux distro here:
 
 http://www.emutexlabs.com/ubilinux
@@ -51,7 +53,7 @@ The first file to edit is /ect/network/interfaces.  Here you will instruct the E
 
 This will open a file full of cryptic lines, some of which have hashmarks # in front of them.  The hashmarks are a convention for creating "comments"; they are not part of the functioning code in the file.  Some of the "comments" are actually working code that we don't want to run right now; this is called "commenting out" code.  Removing the hashmark beginning a line "uncomments" it, and it will be executed. This file actually contains many different possible network configurations, some of which are commented out and others active.  
 
-You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point (you are replacing the Ubilinux example defaults of "Emutex" and "passphrase").  When you're done, the interfaces file should look like this:
+You need to comment out the "auto usb0" line and uncomment wlan0, and specify the ssid and password for the nearest wifi access point (you are replacing the Ubilinux example defaults of "Emutex" and "passphrase").  When you're done, the interfaces file should look like this (in fact you could erase the whole file and copy-paste this in if you want, of course changing the wireless username and password to match the internet connection where you are working):
 
     # interfaces(5) file used by ifup(8) and ifdown(8)
     auto lo
@@ -65,8 +67,8 @@ You need to comment out the "auto usb0" line and uncomment wlan0, and specify th
     auto wlan0
     iface wlan0 inet dhcp
         # For WPA
-        wpa-ssid virusnet
-        wpa-psk lebowski  
+        wpa-ssid mywirelessnetwork
+        wpa-psk mypassword
         # For WEP
         #wireless-essid Emutex
         #wireless-mode Managed
@@ -77,9 +79,9 @@ You need to comment out the "auto usb0" line and uncomment wlan0, and specify th
     #    address 192.168.42.1
     #    netmask 255.255.255.0
 
-Note the ssid "virusnet" and password "lebowski"; these are for my own home network (though I don't actually use the password lebowski, since anyone who knows me could easily guess it).  Obviously, you should use the appropriate ssid and password for the internet connection wherever you are, since you need the Edison to get on the internet to download stuff for the next steps.  When you're done, quit Nano (control-o then Enter to save, then control-x to quit).  
+Note the ssid "mywirelessnetwork" and password "mypassword".  Obviously, you should use the appropriate ssid and password for the internet connection wherever you are, since you need the Edison to get on the internet to download stuff for the next steps.  When you're done, quit Nano (control-o then Enter to save, then control-x to quit).  
 
-Now change the hostname of your Edison, which is "ubilinux" by default, to whatever you want to call the Edison.  I'm changing it to "edison-aggregate" but you can call it whatever you wan to.  The /etc/hostname file, where the name is specified, is only one line long and simply contains the name, which is what all other devices on a network will see as the name of the edison.
+Now change the hostname of your Edison, which is "ubilinux" by default, to whatever you want to call the Edison.  I'm changing it to "missing-maps" but you can call it whatever you wan to.  The /etc/hostname file, where the name is specified, is only one line long and simply contains the name, which is what all other devices on a network will see as the name of the edison.
 
     nano /etc/hostname
 
@@ -259,7 +261,7 @@ Here's a sample of the HTML for a really basic welcome screen.  You can replace 
     </head>
     <body bgcolor="white" text="black">
     <center><h1>Welcome to the Missing Maps Micro-server.</h1>
-    <p>You are not on the internet. This page is hosted on a tiny server in someone's pocket.</p>
+    <p>You are not on the Internet. This page is hosted on a tiny server in someone's pocket.</p>
     <p> Here is the local <a href="http://mm:8080/ODKAggregate">Aggregate server.</a> Connect to it to upload blank forms and download completed forms. Use the same URL to connnect your ODK Collect applications on your surveyor's phones to the server.</p>
     <p>You should install ODKCollect on your phone. Get it <a href="/files/ODK Collect v1.4.6 rev 1051.apk" download>here</a>.</p>
     <p>Here, for that matter, is a copy of <a href="/files/net.osmand.plus_212.apk" download>OSMAND</a> which should be very helpful for navigating.</p>
@@ -269,15 +271,17 @@ Here's a sample of the HTML for a really basic welcome screen.  You can replace 
     </body>
     </html>
 
-If you also add a folder for files:
+By the way, note that I've included a link to the ODK Aggregate server on the website (http://mm:8080/ODKAggregate).  This is, of course, assuming that you're going to make your site name mm (which stands for Missing Maps, the first project for which this server is being deployed). This needs to match the DNS name you enter into the /etc/hosts file in the next section (where you configure the Edison as an Access Point), and when you set up your actual ODK Aggregate server (the last step in this whole process), you will need to give this name to the Aggregate setup script, otherwise the link from your welcome page will fail.   
+
+For that matter, I've included links to downloadable resources, which of course are not present at the moment.  If you also add a folder for files:
 
     mkdir /usr/share/nginx/www/files/
 
-and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  
+and upload the latest versions of ODK Collect and Osmand on them (and ensure the hrefs match the filenames), those download links will then work.  Get ODK Collect here: https://opendatakit.org/downloads/download-category/collect/ and OSMAND here: https://f-droid.org/repository/browse/?fdid=net.osmand.plus (this version of OSMAND, from F-Droid, is the full version compiled from source with no encouragement to buy the full app; I encourage anyone using it in high-income countries to buy it from the Play Store, but in the case of humanitarian mapping projects where there is no Internet this is the way to go).  The final link, to the map of South Kivu, is a placeholder (we are using it for a mapping project in South Kivu province of the Democratic Republic of the Congo); you probably want to change that to something else, assuming you want to include a map at all.
 
 # Now to turn the Edison into an access point
 
-From here on in, we're not going to use the internet connection anymore.  We'll now turn the Edison into its own access point, which is the whole point of the exercise: to produce a webserver that implements ODK Aggregate fully offline! The Edison will be a server on a Local Area Network (LAN) that it establishes using its wifi transceiver.  This is a bit like a mobile phone providing a "mobile hotspot" (or whatever the Apple marketroids call it on the iPhone), except that it's running an actual webserver rather than sharing an internet connection.
+From here on in, we're not going to use the internet connection anymore.  We'll now turn the Edison into its own access point, which is the whole point of the exercise: to produce a webserver that implements ODK Aggregate fully offline! The Edison will be a server on a Local Area Network (LAN) that it establishes using its wifi transceiver.  This is a bit like a mobile phone providing a "mobile hotspot" (or whatever the Apple marketroids call it on the iPhone), except that it's running an actual web server rather than sharing an Internet connection.
 
 **Install hostapd, dnsmasq, and OTHER NEEDED STUFF**
 
@@ -326,7 +330,9 @@ And add the line:
 
     192.168.0.1 mm
 
-Or whatever you want as the name that people will use to connect to your Edison (you could use eddie, or DavidLeeRoth, or whatever, instead of mm).  
+Or whatever you want as the name that people will use to connect to your Edison (you could use "server" or "eddie", or "davidleeroth", or whatever, instead of mm).  The name mm, by the way, refers to the Missing Maps, the project for which this server is being first deployed http://missingmaps.org.  It doesn't correspond to anything real in the world, it's purely a local name, on the local area network, for the IP address of the Edison.  You will need to give this name to the setup script when you actually set up the ODK Aggregate server, or your instance of ODK Aggregate will not function correctly.
+
+Now set up the range of IP addresses offered by the Edison.
 
     nano /etc/dnsmasq.conf
 
@@ -338,9 +344,9 @@ Now you can configure the various files that need to be fiddled to run an AP: /e
 
     nano /etc/hostapd/hostapd.conf
 
-add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file, about 1600 lines long); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v, which takes you to the end of the file.  When you're done editing the end of the file should look like:
+add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file, about 1600 lines long); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v, which takes you to the end of the file.  When you're done editing the end of the file should look like (well, with your own chosen wireless network name and password, obviously):
 
-    ssid=EdisonAggregate
+    ssid=MissingMaps
     wpa_passphrase=lebowski
 
 Now edit the hostapd default configuration:
@@ -369,8 +375,8 @@ Uncomment the lines relevant to hostapd.  While you're in there, add the line "p
     #auto wlan0
     #iface wlan0 inet dhcp
         # For WPA
-    #    wpa-ssid virusnet
-    #    wpa-psk lebowski
+    #    wpa-ssid mywirelessnetworkd
+    #    wpa-psk mypassword
         # For WEP
         #wireless-essid Emutex
         #wireless-mode Managed
@@ -388,22 +394,25 @@ Now kill the special version of the dchp server (udchpd) that is specifically bu
 
     nano /etc/hostapd/udhcpd-for-hostapd.conf
 
-At the top there's a line that says `interface wlan0  #default: eth0`, change that to 
+At the top there's a line that says "interface wlan0  #default: eth0", change that to 
 
     interface lo
 
+Now reboot, and you should see a new wireless network appear in the room; it is your Edison, now an independent provider of a Local Area Network.
+
 # Now set up ODK Aggregate itself
+**Download and run the ODK Aggregate installer**
 Download the ODK Aggregate installer for your __host__ platform (you're back on your own computer now, not in a terminal running the Edison). You will run the installer on your machine, not on the Edison.
 
 https://opendatakit.org/downloads/
 
-Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu).  You'll have to run that on a non-headless machine.  So you can't run the installer on the Edison, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
+Pick the one appropriate to your host machine (so I choose the Linux x64 installer, since I'm running 64-bit Ubuntu, you pick the one that fits your computer).  You can't run the installer on the Edison because it doesn't have a desktop, you have to run it on your computer.  It will generate a folder containing files you need to then transfer to the Edison.
 
 If you've downloaded the install to a UNIX machine, you may need to make it executable:
 
     chmod +x /path/to/installer
 
-Double-click it to run it.  Make sure you give it the right IP address or hostname (remember I made you do that last step?).  So, assuming you've done everything according to the instructions on this page, the IP address of your instance is 192.168.42.1, so that's what you'll tell the ODK Aggregate installer is you internet-visible IP address.
+Double-click the installer to run it.  Assuming you've done everything according to the instructions on this page, the address of your instance is "mm", so that's what you'll tell the ODK Aggregate installer is you internet-visible IP address.
 
 I used all default settings, leaving the username "odk_user" (the default) and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance I used Ivan, and the Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
