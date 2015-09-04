@@ -356,9 +356,11 @@ Now edit the hostapd default configuration:
 
     nano /etc/default/hostapd
 
-Scroll down for a while until you find the line starting with DAEMON_CONF, remove the "#" at the beginning (this is called "uncommenting"; it makes the line active rather than just a non-executed comment) and modify it to read:
+Scroll down for a while until you find the line:
 
-    DAEMON_CONF="/etc/hostapd/hostapd.conf"
+    #DAEMON_CONF="/etc/hostapd/hostapd.conf"
+
+and uncomment it (remove '#').
 
 Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up).
 
