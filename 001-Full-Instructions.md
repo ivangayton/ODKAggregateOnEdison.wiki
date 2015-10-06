@@ -452,7 +452,7 @@ The installer will now generate a folder where you specified, containing three f
 
 The easiest way to do this is to use a tool called scp (Secure Copy).  This is closely related to ssh (Secure Shell, the tool you might have used to talk to the Edison in the optional step near the beginning). The scp utility basically moves files between computers in a secure fashion; for our purposes at the moment we don't care so much about security as we do about a practical method to copy data onto a computer without any kind of obvious file manager or graphical user interface!  
 
-First you'll need to connect to the Edison's AP.  Go to your wireless settings on your computer, and connect to the wireless of the Edison (if you've used the precise settings from this page, it's called MissingMaps, and the password is lebowski).  Once you're on, you should be able to connect to the Edison directly.  You can test this by opening a browser and simply typing "mm" or whatever you've used as a name for your server in the DNS setup; it should take you to the "welcome to nginx" page, proving that you're in contact with the Edison.
+First you'll need to connect to the Edison's AP.  Go to your wireless settings on your computer, and connect to the wireless of the Edison (if you've used the precise settings from this page, it's called MissingMaps, and the password is all4one).  Once you're on, you should be able to connect to the Edison directly.  You can test this by opening a browser and simply typing "mm" or whatever you've used as a name for your server in the DNS setup; it should take you to the "welcome to nginx" page, proving that you're in contact with the Edison.
 
 Copy the Postgres configuration script onto the Edison using scp.
 
