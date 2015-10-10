@@ -230,6 +230,8 @@ And paste in the following with your own tweaks to taste:
     <p>You should install ODKCollect on your phone. Get it <a href="/files/ODK Collect v1.4.6 rev 1051.apk" download>here</a>.</p>
     <p>Here, for that matter, is a copy of <a href="/files/net.osmand.plus_212.apk" download>OSMAND</a> which should be very helpful for navigating.</p>
     <p>And here is the OSMAND <a href="/files/South_Kivu.obf" download>map file for South Kivu</a>.</p>
+    <p>Here are some <a href="instructions.html">instructions</a> to set up the surveying software on everyone's phones.</p>
+
     <h2>Good luck, stay safe, and support free software and open data!</h2>
     </center>
     </body>
