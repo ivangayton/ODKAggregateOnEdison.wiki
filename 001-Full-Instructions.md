@@ -335,7 +335,7 @@ And add the line:
 
     192.168.0.1 mm
 
-Or whatever you want as the name that people will use to connect to your Edison (you could use "server" or "eddie", or "davidleeroth", or whatever, instead of mm).  The name mm, by the way, refers to the Missing Maps, the project for which this server is being first deployed http://missingmaps.org.  It doesn't correspond to anything real in the world, it's purely a local name, on the local area network, for the IP address of the Edison.  You will need to give this name to the setup script when you actually set up the ODK Aggregate server, or your instance of ODK Aggregate will not function correctly.
+Or whatever you want as the name that people will use to connect to your Edison (you could use "server" or whatever, instead of mm).  The name mm, by the way, refers to the Missing Maps, the project for which this server is being first deployed http://missingmaps.org.  It doesn't correspond to anything real in the world, it's purely a local name, on the local area network, for the IP address of the Edison.  You will need to give this name to the setup script when you actually set up the ODK Aggregate server, or your instance of ODK Aggregate will not function correctly.
 
 Now set up the range of IP addresses offered by the Edison.
 
@@ -400,7 +400,7 @@ Now kill the special version of the dchp server (udchpd) that is specifically bu
 
     nano /etc/hostapd/udhcpd-for-hostapd.conf
 
-At the top there's a line that says "interface wlan0  #default: eth0", change that to 
+We're going to set its only interface to be a loopback, which keeps it out of the way.  At the top of the file there's a line that says "interface wlan0  #default: eth0", change that to 
 
     interface lo
 
