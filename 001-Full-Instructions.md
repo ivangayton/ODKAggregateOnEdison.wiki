@@ -103,16 +103,6 @@ This will spit out a bunch of text that should include your dotted-quad IP addre
 
 ---
 
-### optional at this stage: connect via ssh
-
-If you prefer getting the USB cables out of the setup, you can log into the Edison via SecureShell (ssh).  If you don't want to do this (there's no urgent need to do so just yet, though later it will be quite useful to be able to do it), you can continue with USB cables using Screen.  To use ssh, connect your computer to the same Wi-fi network as the Edison, and in your terminal type the following (where the x.x.x.x is the IP address the Edison told you it had):
-
-    ssh root@x.x.x.x
-
-By default on the newly flashed Edison the password for user "root" is "edison".  Whether you're logging in using Screen or ssh, the username and password are the same.
-
----
-
 ##Now let's install some basic infrastructure
 
 Assuming you've logged in again (as user "root" with password "edison", either via ssh or Screen), you're now on a command line with a basic, running Ubilinux distro connected to the internet.  Good to go.  
@@ -122,25 +112,9 @@ Assuming you've logged in again (as user "root" with password "edison", either v
     apt-get update
     apt-get upgrade
 
-if there are problems with packages, run
-
-    apt-get -f update
-
-(I once needed to do this on a Edison that had been flashed a few times, and was complaining of broken packages).
-
-After updating packages, you should now save space by cleaning out unused packages:
-
-    apt-get clean
-    apt-get autoclean
-    apt-get autoremove
-
 **Make some room on the root partition**
 
-The root partition on the Ubilinux setup is very tight for space.  To check that, run the command:
-
-    df
-
-every now and again; it'll show you the percentages of the various partitions you have left.  You'll end up pushing right up against the limit of the space available.  In what is NOT a very nice workaround (in fact it's quite a nasty hack), I've elected to move the /var/ folder into the home partition.  After doing this, it's critical to create a link back to it so that the operating system can still deal with it; this is accomplished by creating a Symbolic Link or symlink using the ln (link) command.
+The root partition on the Ubilinux setup is very tight for space.  In what is NOT a very nice workaround (in fact it's quite a nasty hack), I've elected to move the /var/ folder into the home partition.  After doing this, it's critical to create a link back to it so that the operating system can still deal with it; this is accomplished by creating a Symbolic Link or symlink using the ln (link) command.
 
     mv /var /home/edison/
     ln -s /home/edison/var/ /var
@@ -159,7 +133,7 @@ This takes a while (depending on the speed of your internet connection).  Once a
 
 It should say 'java version "1.7.0_75"' or something like it.
 
-Again clean to save space:
+Clean to save space:
 
     apt-get clean
     apt-get autoclean
@@ -169,19 +143,7 @@ Again clean to save space:
 
 Tomcat 6 is pretty old, but Tomcat 7 requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which only appear quite late in the whole process and which I don't want to deal with right now, so I'd advise that you stick with Tomcat 6 for now.
 
-    apt-get install tomcat6
-
-Again confirm the install with a Y.  This is pretty quick, as long as you're not on a Ugandan dial-up connection.  When it's done, reboot.  
-
-    reboot
-
-Now, just for fun, check if Tomcat is working by going to the IP address of the Edison, port 8080.  In case you didn't get this earlier, you can find your IP address by running the command
-
-    ifconfig
-
-on the Edison. You should see a bunch of cryptic stuff, but one line (under the wlan0 section) should include a dotted quad like "inet addr:192.168.0.35" (the numbers will almost certainly be a bit different, particularly the last one). Then open a browser on any computer on the same network and type x.x.x.x:8080 into the address bar, with the x.x.x.x representing the IP address (the :8080 is to connect to the port that the Tomcat engine uses to communicate with the outside world).  You should get the "It works!" page of the Tomcat server.  Now install the tomcat admin utility:
-
-    apt-get install tomcat6-admin
+    apt-get install tomcat6 tomcat6-admin
 
 Now you have to get into the tomcat-users configuration file to set passwords. 
 
@@ -256,7 +218,7 @@ Symlink the Nginx folder to /home, again to avoid running out of room on the Edi
     mv /usr/share/nginx/www /home/edison/
     ln -s /home/edison/www/ /usr/share/nginx/www
 
-If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose!
+If you know how to run a webserver, bully for you, you'll almost certainly do something better than what I'm about to propose:
 
 Nginx has a default web page, called index, in the www folder.  A proper developer or admin would leave this alone and make a new site, but I'm lazy and incompetent so I'm just going to modify the existing site.  We'll deal with that later; for the moment I just wanted to get Nginx installed while we were still connected to the internet.
 
