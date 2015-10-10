@@ -38,11 +38,11 @@ To get into the tty session, connect by typing (on the host):
 
     screen /dev/ttyUSB0 115200
 
-On a Mac, this will look like:
+On a Mac, you will find the Edison by typing:
 
     ls /dev/tty.usb*
 
-then, using the identifier your found (if you have more than one USB device you may need to do the previous line twice, once with the Edison unplugged and once with it plugged in and look for the one that appears the second time):
+then, using the identifier your found (if you have more than one USB device you may need to do the previous line twice, once with the Edison unplugged and once with it plugged in and look for the one that appears only when the Edison is plugged in):
 
     screen /dev/tty.usbserial-xxxxx 115200
 
