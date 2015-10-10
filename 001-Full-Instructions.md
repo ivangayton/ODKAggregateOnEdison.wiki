@@ -163,13 +163,7 @@ or if using Tomcat 7 add the following:
 
 By the way, if you're using Tomcat 7 (which I don't recommend at this stage), you'll need to modify the /etc/tomcat7/context.xml file.  Go to the opening tag <Context> and add an attribute inside the opening tag so it reads thus:
 
-    <Context useHttpOnly="false">
-
-Now from the web browser you can access the manager webapp, which may be useful to deploy .war based apps, or maybe just to see what's running.  You may have to restart Tomcat so that the new roles take effect.
-
-    service tomcat6 restart
-
-Now, if all is well, you can log into the Tomcat manager webapp using the username admin and password admin (or whatever ones you put into the tomcat-users.xml configuration doc).   
+    <Context useHttpOnly="false">  
 
 **Install PostgreSQL**
 
