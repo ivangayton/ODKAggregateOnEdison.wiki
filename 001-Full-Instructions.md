@@ -201,11 +201,8 @@ Now  get out of postgres command line and stop being the "postgres" user and get
 
 # Now set up Nginx webserver for a welcome page
 
-    apt-get update
     apt-get install nginx
     service nginx start
-
-On your host computer, open a web browswer and type in the IP address of the Edison; you should see a page that says "Welcome to nginx!"  That, needless to say, is a good sign.  
 
 Symlink the Nginx folder to /home, again to avoid running out of room on the Edison's root partition:
 
