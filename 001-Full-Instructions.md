@@ -405,7 +405,7 @@ The installer will now generate a folder where you specified, containing three f
 
 The easiest way to do this is to use a tool called scp (Secure Copy).  This is closely related to ssh (Secure Shell, the tool you might have used to talk to the Edison in the optional step near the beginning). The scp utility basically moves files between computers in a secure fashion; for our purposes at the moment we don't care so much about security as we do about a practical method to copy data onto a computer without any kind of obvious file manager or graphical user interface!  
 
-First you'll need to connect to the Edison's AP.  Go to your wireless settings on your computer, and connect to the wireless of the Edison (if you've used the precise settings from this page, it's called MissingMaps, and the password is all4one).  Once you're on, you should be able to connect to the Edison directly.  You can test this by opening a browser and simply typing "mm" or whatever you've used as a name for your server in the DNS setup; it should take you to the "welcome to nginx" page, proving that you're in contact with the Edison.
+First you'll need to connect to the Edison's AP.  Go to your wireless settings on your computer, and connect to the wireless of the Edison (if you've used the precise settings from this page, it's called MissingMaps, and the password is all4one).  Once you're on, you should be able to connect to the Edison directly.  You can test this by opening a browser and simply typing "mm/" or whatever you've used as a name for your server in the DNS setup plus a slash (/); it should take you to the welcome page you set up with Nginx.
 
 Copy the Postgres configuration script onto the Edison using scp.
 
@@ -440,7 +440,7 @@ It should start working right away.  If it doesn't try the following:
 
 Now you should have a working ODK Aggregate server!  However, it's still unsecured.  Go to the webapp at http://mm:8080/ODKAggregate and sign in as the superuser (surveyor in this case).  The default password is aggregate.  Change that immediately or Aggregate will continue harassing you about it (I made it all4one, but you can use whatever password you want).  You can also create more users, which is a good idea if you want your mappers to be able to upload their work but you don't want them accidentally erasing something!  The phones with ODK Collect just need to be pointed to http://mm/ODKAggregate (with the appropriate username and password) and they can grab forms and submit data.
 
-**If you have trouble connecting to "mm" or whatever you've used as the name for the IP address, you can always replace the "mm" with the actual IP address of the Edison, which if you've followed everything here scrupulously will be 192.168.0.1.
+**If you have trouble connecting to "mm/" or whatever you've used as the name for the IP address, you can always replace the "mm/" with the actual IP address of the Edison, which if you've followed everything here scrupulously will be 192.168.0.1.
 
 ##Put the downloadable resources in the Nginx folder
 
