@@ -161,7 +161,7 @@ By the way, if you're using Tomcat 7 (which I don't recommend at this stage), yo
 
 **Install PostgreSQL**
 
-PostgreSQL is a database, which ODK Aggregate will use to store and manipulate data behind the scenes.  It's often called Posgres for short.  It's a pretty advanced database, and you could use a simpler one called MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use the echo command to create the file /etc/apt/sources.list.d/pgdg.list, and add this line to it: deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main
+PostgreSQL is a database, which ODK Aggregate will use to store and manipulate data behind the scenes.  It's often called Posgres for short.  It's a pretty advanced database, and you could use a simpler one called MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use the echo command to create the file /etc/apt/sources.list.d/pgdg.list, and add the PostgreSQL repository to it:
 
     echo deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main >> /etc/apt/sources.list.d/pgdg.list
 
