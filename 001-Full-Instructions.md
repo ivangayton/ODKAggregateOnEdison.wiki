@@ -320,8 +320,6 @@ Uncomment the lines relevant to hostapd.  While you're in there, add the line "p
         address 192.168.0.1
         netmask 255.255.255.0   
 
-Now reboot, and with a bit of luck (well, maybe a lot of luck) you'll see the Edison's AP broadcasting in the world!
-
 Now kill the special version of the dchp server (udchpd) that is specifically built for hostapd:
 
     nano /etc/hostapd/udhcpd-for-hostapd.conf
