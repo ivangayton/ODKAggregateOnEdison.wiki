@@ -293,7 +293,7 @@ Then edit /etc/network/interfaces (remember this one? It's where you set up the 
 
     nano /etc/network/interfaces
 
-Uncomment the lines relevant to hostapd.  While you're in there, add the line "post-up service hostapd restart".  For some reason this seems to avoid you having to manually restart the hostapd service.  When you're done, the interfaces file should look like this:
+Uncomment the lines relevant to hostapd and comment out the wlan interface.  While you're in there, add the line "post-up service hostapd restart".  For some reason this seems to avoid you having to manually restart the hostapd service.  When you're done, the interfaces file should look like this:
 
     # interfaces(5) file used by ifup(8) and ifdown(8)
     auto lo
