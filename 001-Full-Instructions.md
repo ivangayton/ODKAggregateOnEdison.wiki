@@ -245,13 +245,13 @@ Set up Ubilinux to update with the repository for the "testing" versions of vari
 
     echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
 
-Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system) open /etc/apt/preferences (this command will create the file if it doesn't exist),
+Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system), we're going to pin  open /etc/apt/preferences (this command will create the file if it doesn't exist),
 
     nano /etc/apt/preferences
 
 And add this text in the file before saving and quitting Nano:
 
-    Package: *
+    Package: hostapd
     Pin: release a=testing
     Pin-Priority: 900
 
