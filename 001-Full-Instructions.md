@@ -245,7 +245,7 @@ Set up Ubilinux to update with the repository for the "testing" versions of vari
 
     echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
 
-Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system), we're going to pin  open /etc/apt/preferences (this command will create the file if it doesn't exist),
+Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system), we're going to "pin" a bleeding-edge package, which allows Ubilinux/Debian to mix bleeding-edge packages with stable ones. Open /etc/apt/preferences (this command will create the file if it doesn't exist),
 
     nano /etc/apt/preferences
 
@@ -255,7 +255,7 @@ And add this text in the file before saving and quitting Nano:
     Pin: release a=testing
     Pin-Priority: 900
 
-Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install, and install the new hostapd.
+Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install (note that the output will include a series of "Ignore..." lines and a suggestion to run apt-get update to fix the problems, don't worry this doesn't affect us).  Then install the new hostapd.
 
     apt-get update
     apt-get -t testing install hostapd
@@ -282,20 +282,16 @@ Or whatever you want as the name that people will use to connect to your Edison 
 
 Now set up the range of IP addresses offered by the Edison.
 
-    nano /etc/dnsmasq.conf
+    echo dhcp-range=192.168.0.50,192.168.0.150,12h >> /etc/dnsmasq.conf
 
-Find the line #dhcp-range=192.168.0.50,192.168.0.150,12h and uncomment it (remove the hashmark at the beginning of the line)
-
-**Now configure the AP**
+**Now configure the Access point (AP)**
 
 Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
 
-    nano /etc/hostapd/hostapd.conf
+Append the ssid and password you want for your AP to the hostapd.conf file:
 
-add an ssid name and password to the end of the file (the password must be at least 8 characters).  Getting to the end of the file is tedious (it's a big file, about 1600 lines long); the relevant shortcut in Nano is to push control-/ (control plus slash), then control-v, which takes you to the end of the file.  When you're done editing the end of the file should look like (well, with your own chosen wireless network name and password, obviously):
-
-    ssid=MissingMaps
-    wpa_passphrase=all4one
+    echo 'ssid=MissingMaps
+    wpa_passphrase=all4one' >> /etc/hostapd/hostapd.conf
 
 Now edit the hostapd default configuration:
 
