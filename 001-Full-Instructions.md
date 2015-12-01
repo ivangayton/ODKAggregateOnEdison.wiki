@@ -278,7 +278,7 @@ Now set up the range of IP addresses offered by the Edison.
 
 **Now configure the Access point (AP)**
 
-Now you can configure the various files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, and /etc/network/interfaces.
+Now you can configure the four files that need to be fiddled to run an AP: /etc/hostapd/hostapd.conf, /etc/default/hostapd, /etc/network/interfaces, and udhcpd-for-hostapd.conf.
 
 Append the ssid and password you want for your AP to the hostapd.conf file:
 
@@ -324,7 +324,7 @@ Now kill the special version of the dchp server (udchpd) that is specifically bu
 
     nano /etc/hostapd/udhcpd-for-hostapd.conf
 
-We're going to set its only interface to be a loopback, which keeps it out of the way.  At the top of the file there's a line that says "interface wlan0  #default: eth0", change that to 
+We're going to set its only interface to be a loopback, which keeps it out of the way and allows dnsmasq to take charge.  At the top of the file there's a line that says "interface wlan0  #default: eth0", change that to 
 
     interface lo
 
@@ -342,7 +342,7 @@ If you've downloaded the install to a UNIX machine, you may need to make it exec
 
     chmod +x /path/to/installer
 
-Double-click the installer to run it.  Assuming you've done everything according to the instructions on this page, the address of your instance is "mm", so that's what you'll tell the ODK Aggregate installer is you internet-visible IP address.
+Double-click the installer to run it.  Assuming you've done everything according to the instructions on this page, the address of your instance is 192.168.0.1, so that's what you'll tell the ODK Aggregate installer is you internet-visible IP address.
 
 I used all default settings, leaving the username "odk_user" (the default) and password "all4one" for the database.  I left the database name "odk_prod" (default in the installer).  Name of instance I used Ivan, and the Aggregate Username was surveyor.  At the end of this process you'll have a .war file, a .sql file, and a readme.  The readme outlines the remaining steps reasonably well.
 
