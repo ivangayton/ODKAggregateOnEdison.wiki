@@ -215,7 +215,7 @@ And paste in the following with your own tweaks to taste:
     <body bgcolor="white" text="black">
     <center><h1>Welcome to the Missing Maps Micro-server.</h1>
     <p>You are not on the Internet. This page is hosted on a tiny server near you.</p>
-    <p> Here is the local <a href="http://mm:8080/ODKAggregate">Aggregate server.</a> Connect to it to upload blank forms and download completed forms. Use the same URL to connnect your ODK Collect applications on your surveyor's phones to the server.</p>
+    <p> Here is the local <a href="http://192.168.0.1:8080/ODKAggregate">Aggregate server.</a> Connect to it to upload blank forms and download completed forms. Use the same URL to connnect your ODK Collect applications on your surveyor's phones to the server.</p>
     <p>You should install ODKCollect on your phone. Get it <a href="/files/ODK Collect v1.4.6 rev 1051.apk" download>here</a>.</p>
     <p>Here, for that matter, is a copy of <a href="/files/net.osmand.plus_212.apk" download>OSMAND</a> which should be very helpful for navigating.</p>
     <p>And here is the OSMAND <a href="/files/South_Kivu.obf" download>map file for South Kivu</a>.</p>
@@ -225,7 +225,7 @@ And paste in the following with your own tweaks to taste:
     </body>
     </html>
 
-By the way, note that I've included a link to the ODK Aggregate server on the website (http://mm:8080/ODKAggregate).  This is, of course, assuming that you're going to make your site name mm (which stands for Missing Maps, the first project for which this server is being deployed). This needs to match the DNS name you enter into the /etc/hosts file in the next section (where you configure the Edison as an Access Point), and when you set up your actual ODK Aggregate server (the last step in this whole process), you will need to give this name to the Aggregate setup script, otherwise the link from your welcome page will fail.   
+By the way, note that I've included a link to the ODK Aggregate server on the website.  This needs to match the actual IP address you give the Edison when you set up your actual ODK Aggregate server. You will need to give the same address to the Aggregate setup script, otherwise the link from your welcome page will fail.   
 
 For that matter, I've included links to downloadable resources, which of course are not present at the moment.  We'll add those later, when we've established an ssh connection to the server (after the next step of turning the Edison into an Access Point).  
 
