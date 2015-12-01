@@ -245,15 +245,11 @@ Set up Ubilinux to update with the repository for the "testing" versions of vari
 
     echo deb http://ftp.us.debian.org/debian testing main contrib non-free >> /etc/apt/sources.list
 
-Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system), we're going to "pin" a bleeding-edge package, which allows Ubilinux/Debian to mix bleeding-edge packages with stable ones. Open /etc/apt/preferences (this command will create the file if it doesn't exist),
+Now, to avoid updating everything with testing versions (which would probably result in a total collapse of the operating system), we're going to "pin" a bleeding-edge package, which allows Ubilinux/Debian to mix bleeding-edge packages with stable ones. This command will create the file if it doesn't exist
 
-    nano /etc/apt/preferences
-
-And add this text in the file before saving and quitting Nano:
-
-    Package: hostapd
+    echo 'Package: hostapd
     Pin: release a=testing
-    Pin-Priority: 900
+    Pin-Priority: 900' >> /etc/apt/preferences
 
 Now run an update so that the testing repos will be included in those scanned by Ubilinux when it looks for stuff to install (note that the output will include a series of "Ignore..." lines and a suggestion to run apt-get update to fix the problems, don't worry this doesn't affect us).  Then install the new hostapd.
 
@@ -272,11 +268,7 @@ What we need to do is to specify what nameserver you want to contact; contact lo
 
 In the hosts file, which on any computer tells it what names it should associate with various IP addresses, add whatever name you want people to use to connect to your Edison (I'm using mm, which stands for Missing Maps, and happens to be very short and easy to type):
 
-    nano /etc/hosts
-
-And add the line:
-
-    192.168.0.1 mm
+    echo 192.168.0.1 mm >> /etc/hosts
 
 Or whatever you want as the name that people will use to connect to your Edison (you could use "server" or whatever, instead of mm).  The name mm, by the way, refers to the Missing Maps, the project for which this server is being first deployed http://missingmaps.org.  It doesn't correspond to anything real in the world, it's purely a local name, on the local area network, for the IP address of the Edison.  You will need to give this name to the setup script when you actually set up the ODK Aggregate server, or your instance of ODK Aggregate will not function correctly.
 
@@ -295,12 +287,7 @@ Append the ssid and password you want for your AP to the hostapd.conf file:
 
 Now edit the hostapd default configuration:
 
-    nano /etc/default/hostapd
-
-Add the line:
-
-    DAEMON_CONF="/etc/hostapd/hostapd.conf"
-
+    echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >> /etc/default/hostapd
 
 Then edit /etc/network/interfaces (remember this one? It's where you set up the Edison to get on the Internet when it was first set up).
 
