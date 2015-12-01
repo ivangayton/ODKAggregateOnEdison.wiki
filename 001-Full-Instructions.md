@@ -165,7 +165,7 @@ PostgreSQL is a database, which ODK Aggregate will use to store and manipulate d
 
     echo deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main >> /etc/apt/sources.list.d/pgdg.list
 
-Save and quit Nano, and back on the command line install Postgres like this:
+Now perform the actual install:
 
     apt-get install wget ca-certificates
     wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
