@@ -133,12 +133,6 @@ This takes a while (depending on the speed of your internet connection).  Once a
 
 It should say 'java version "1.7.0_75"' or something like it.
 
-Clean to save space:
-
-    apt-get clean
-    apt-get autoclean
-    apt-get autoremove
-
 **Now install Tomcat 6** 
 
 Tomcat 6 is pretty old, but Tomcat 7 requires extra configuration for ODK Aggregate; even though it's possible to get it working there seem to be some subtle problems with updating passwords and so forth which only appear quite late in the whole process and which I don't want to deal with right now, so I'd advise that you stick with Tomcat 6 for now.
@@ -167,13 +161,9 @@ By the way, if you're using Tomcat 7 (which I don't recommend at this stage), yo
 
 **Install PostgreSQL**
 
-PostgreSQL is a database, which ODK Aggregate will use to store and manipulate data behind the scenes.  It's often called Posgres for short.  It's a pretty advanced database, and you could use a simpler one called MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use Nano to create the file /etc/apt/sources.list.d/pgdg.list, 
+PostgreSQL is a database, which ODK Aggregate will use to store and manipulate data behind the scenes.  It's often called Posgres for short.  It's a pretty advanced database, and you could use a simpler one called MySQL instead, but that requires the use of a Java-to-database connector utility that you have to download from Oracle, which means registering for an Oracle account, and basically just pisses me off.  I prefer Postgres anyway, for a lot of reasons, and it works perfectly well with ODK Aggregate.  Use the echo command to create the file /etc/apt/sources.list.d/pgdg.list, and add this line to it: deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main
 
-    nano /etc/apt/sources.list.d/pgdg.list
-
-and inside the editor, add a line for the repository 
-
-    deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main
+    echo deb http://apt.postgresql.org/pub/repos/apt/ wheezy-pgdg main >> /etc/apt/sources.list.d/pgdg.list
 
 Save and quit Nano, and back on the command line install Postgres like this:
 
