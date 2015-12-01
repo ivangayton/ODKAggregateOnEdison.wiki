@@ -28,7 +28,7 @@ The first configuration of this server is to be an ODK Aggregate server (details
 ### Optional but strongly desirable
 
   * Indicator lights for server status
-  * Externally mounted button for soft shutdown to protect databases
+  * Externally mounted button for soft shutdown to protect databases (triggers a script that shuts down the server allowing the user to safely cut the power)
   * 12V charging option (step-down circuit to accept power from a car battery and some kind of external plug to get that power)
   * External power switch, which can't easily be accidentally turned of, is clearly labelled "don't cut the power until you've hit the shutdown button and the appropriate lights are displaying to show that the server is ready for shutdown".
 
