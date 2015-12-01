@@ -170,7 +170,6 @@ Now perform the actual install:
     apt-get install wget ca-certificates
     wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
     apt-get update
-    apt-get upgrade
     apt-get install postgresql-9.4 postgresql-client
 
 Now set the root password for Postgres with this set of commands that basically make you into the user "postgres" (who is allowed to muck with the database).  Please note that there is a space before and after the hyphen on the su command.  Then run the Postgres program itself, which appears as its own command line:
