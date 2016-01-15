@@ -23,7 +23,7 @@ Which basically boils down to unpacking the archive, which generates a folder ca
 If you forget the "sudo", it will not work.  It might look like it's working, but it won't (unless you're already root on your computer, in which case you either know what you're doing already, or you're so far out to sea that this process failing will be the least of your problems).
 
 -------------
-If flashing from a Mac (possibly another station) fails, the following may work: append ` -R` to the following 2 lines in `flashall.sh`, towards the bottom of the script, so they look as follows:
+*Bug fix:* If flashing from a Mac (possibly another station) fails, the following may work: append ` -R` to the following 2 lines in `flashall.sh`, towards the bottom of the script, so they look as follows:
 
     flash-command --alt u-boot-env1 -D "${VARIANT_FILE}" -R
     
